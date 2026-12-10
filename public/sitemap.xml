@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://damusi.dialonso.codes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damusi.dialonso.codes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://damusi.dialonso.codes/es/"/>
+  </url>
+  <url>
+    <loc>https://damusi.dialonso.codes/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damusi.dialonso.codes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://damusi.dialonso.codes/es/"/>
+  </url>
+  <url>
+    <loc>https://damusi.dialonso.codes/vox-e/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damusi.dialonso.codes/vox-e/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://damusi.dialonso.codes/es/vox-e/"/>
+  </url>
+  <url>
+    <loc>https://damusi.dialonso.codes/es/vox-e/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damusi.dialonso.codes/vox-e/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://damusi.dialonso.codes/es/vox-e/"/>
+  </url>
+  <url>
+    <loc>https://damusi.dialonso.codes/simulador/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damusi.dialonso.codes/simulador/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://damusi.dialonso.codes/es/simulador/"/>
+  </url>
+  <url>
+    <loc>https://damusi.dialonso.codes/es/simulador/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://damusi.dialonso.codes/simulador/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://damusi.dialonso.codes/es/simulador/"/>
+  </url>
+</urlset>

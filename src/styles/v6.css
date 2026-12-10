@@ -1,0 +1,485 @@
+/* Damusi V6 — capa de pulido sobre site.css (se carga DESPUÉS y gana).
+   Decisiones (ver README §2 "Taste" e "Impeccable"):
+   - Una sola familia: Geist Mono (SIL OFL 1.1), self-hosted. Nada de Inter ni de sans genérica.
+   - Superficies neutras (negro / negro 2 / líneas finas). Sin degradado morado→azul, sin vidrio esmerilado,
+     sin tarjetas dentro de tarjetas, sin brillo que sigue al mouse.
+   - Un solo acento (violeta / lila) y solo para lo importante: el prompt "$", el estado "en proceso", el botón principal.
+   - Esquinas casi rectas (4-8 px), como una terminal.
+   - Movimiento: solo transform y opacity, ease-out, 150-300 ms en UI y 400-600 ms en entradas grandes.
+     Nada de bounce, nada de ease-in al salir, nada de scale(0). Transiciones (interrumpibles) en lugar de keyframes
+     siempre que el usuario pueda provocar el cambio. */
+
+:root {
+  --font-sans: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-mono: var(--font-sans);
+  --r-s: 4px; --r: 6px; --r-l: 8px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ---------- Base tipográfica (mono es más ancha: tamaños un poco menores, más interlineado) ---------- */
+body { font-size: 15px; line-height: 1.7; font-feature-settings: "liga" 0; }
+h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.12; font-weight: 600; }
+strong { font-weight: 600; }
+code { border-radius: var(--r-s); background: transparent; }
+:focus-visible { outline-color: var(--lilac); border-radius: var(--r-s); }
+::selection { background: var(--purple-darker); }
+
+.section-title { font-size: clamp(26px, 3.4vw, 42px); max-width: 24ch; }
+.section-lead { font-size: clamp(15px, 1.25vw, 16.5px); max-width: 64ch; margin-top: 18px; }
+.section-head { margin-bottom: clamp(40px, 5vw, 64px); }
+
+/* Línea de terminal de cada sección: "$ comando" (inicio) o "# 01 · Título" (Vox-e). */
+.eyebrow { position: relative; gap: 10px; font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--ink-2); margin-bottom: 20px; }
+.eyebrow::before { content: "#"; width: auto; height: auto; background: none; color: var(--muted); }
+.eyebrow.cmd::before { content: "$"; color: var(--lilac); }
+.term-line { font-size: 14px; color: var(--ink-2); }
+.term-line::before { content: "$"; color: var(--lilac); margin-right: 10px; }
+.typed > span { display: inline; }
+.typed > span:nth-child(1) { --n: 1; }
+.typed > span:nth-child(2) { --n: 2; }
+.typed > span:nth-child(3) { --n: 3; }
+.typed > span:nth-child(4) { --n: 4; }
+.typed > span:nth-child(5) { --n: 5; }
+.typed > span:nth-child(6) { --n: 6; }
+.typed > span:nth-child(7) { --n: 7; }
+.typed > span:nth-child(8) { --n: 8; }
+.typed > span:nth-child(9) { --n: 9; }
+.typed > span:nth-child(10) { --n: 10; }
+.typed > span:nth-child(11) { --n: 11; }
+.typed > span:nth-child(12) { --n: 12; }
+.typed > span:nth-child(13) { --n: 13; }
+.typed > span:nth-child(14) { --n: 14; }
+.typed > span:nth-child(15) { --n: 15; }
+.typed > span:nth-child(16) { --n: 16; }
+.typed > span:nth-child(17) { --n: 17; }
+.typed > span:nth-child(18) { --n: 18; }
+.typed > span:nth-child(19) { --n: 19; }
+.typed > span:nth-child(20) { --n: 20; }
+.typed > span:nth-child(21) { --n: 21; }
+.typed > span:nth-child(22) { --n: 22; }
+.typed > span:nth-child(23) { --n: 23; }
+.typed > span:nth-child(24) { --n: 24; }
+.typed > span:nth-child(25) { --n: 25; }
+.typed > span:nth-child(26) { --n: 26; }
+.typed > span:nth-child(27) { --n: 27; }
+.typed > span:nth-child(28) { --n: 28; }
+.typed > span:nth-child(29) { --n: 29; }
+.typed > span:nth-child(30) { --n: 30; }
+.typed > span:nth-child(31) { --n: 31; }
+.typed > span:nth-child(32) { --n: 32; }
+.typed > span:nth-child(33) { --n: 33; }
+.typed > span:nth-child(34) { --n: 34; }
+.typed > span:nth-child(35) { --n: 35; }
+.typed > span:nth-child(36) { --n: 36; }
+.typed > span:nth-child(37) { --n: 37; }
+.typed > span:nth-child(38) { --n: 38; }
+.typed > span:nth-child(39) { --n: 39; }
+.typed > span:nth-child(40) { --n: 40; }
+.typed > span:nth-child(41) { --n: 41; }
+.typed > span:nth-child(42) { --n: 42; }
+.typed > span:nth-child(43) { --n: 43; }
+.typed > span:nth-child(44) { --n: 44; }
+.typed > span:nth-child(45) { --n: 45; }
+.typed > span:nth-child(46) { --n: 46; }
+.typed > span:nth-child(47) { --n: 47; }
+.typed > span:nth-child(48) { --n: 48; }
+
+/* ---------- Superficies neutras (Impeccable) ---------- */
+.section-alt { background: var(--black-2); }
+.card, .section-alt .card { background: transparent; border-color: var(--line); border-radius: var(--r-l); }
+.card.lift:hover { transform: none; }
+.spot::before { display: none; }
+.gradient-text { background: none; color: var(--ink); }
+.page-progress span { background: var(--lilac); }
+.device-photo::after, .photo-frame::after { display: none; }
+.device-card { background: var(--black-2); box-shadow: none; border-color: var(--line-2); border-radius: var(--r-l); }
+.photo-frame { border-radius: var(--r-l); }
+.callout { background: transparent; border: 1px solid var(--line-2); border-radius: var(--r); }
+.callout p { color: var(--ink-2); }
+/* Antes: tarjeta (feature-card) con otra caja dentro (feature-visual). Ahora una sola superficie. */
+.feature-card { border: 0; padding: 0; background: none; }
+.feature-visual { background: var(--black-2); border: 1px solid var(--line); border-radius: var(--r-l); }
+.section-alt .feature-visual { background: var(--black); }
+.feature-body { padding: 18px 0 0; }
+.tier-brain { box-shadow: none; border-color: rgba(196, 181, 253, .45); }
+.path-recommended { border-color: rgba(196, 181, 253, .45); }
+.header-list li { background: transparent; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0; padding: 6px 0; }
+.table-wrap { background: transparent; border-radius: var(--r-l); }
+.fit, .ticket-state, .device-tag, .feature-where, .suggestion, .msg-bubble, .form-banner { border-radius: var(--r-s); }
+.fit-yes { background: transparent; color: var(--lilac); border-color: rgba(196, 181, 253, .5); }
+.faq summary { font-size: 16px; font-weight: 500; }
+.faq summary .plus { border-radius: var(--r-s); }
+.phase h3 { font-size: 19px; }
+.sources-list { font-size: 13px; }
+.site-footer { font-size: 13px; }
+
+/* Las mini-animaciones de los diagramas ya no se repiten solas: solo se mueven al pasar el mouse (con propósito). */
+.wave-bar, .wifi-arc { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) {
+  .feature-card:hover .wave-bar, .feature-card:hover .wifi-arc { animation-play-state: running; }
+}
+
+/* ---------- Botones ---------- */
+.btn { border-radius: var(--r); font-size: 14px; font-weight: 500; letter-spacing: 0; transition: transform 160ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, color 180ms ease; }
+.btn-primary, .btn-primary:hover { background: var(--purple-strong); box-shadow: none; }
+.btn-ghost { background: transparent; border-color: var(--line-2); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { background: var(--purple-deep); }
+  .btn-ghost:hover { background: rgba(226, 232, 240, .04); border-color: rgba(196, 181, 253, .55); }
+}
+
+/* ---------- Menú: barra sólida al bajar, sin vidrio esmerilado ---------- */
+.site-header { inset: 0 0 auto; border-bottom: 1px solid transparent; transition: background-color 200ms ease, border-color 200ms ease; }
+.site-header.is-scrolled { background: var(--black); border-bottom-color: var(--line); }
+.nav-shell { min-height: 64px; padding: 10px 0; border-radius: 0; }
+.site-header.is-scrolled .nav-shell, .nav-shell.nav-open { background: transparent; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.brand { gap: 0; font-size: 15px; font-weight: 600; letter-spacing: 0; }
+.brand-tilde { color: var(--lilac); }
+.nav-links a:not(.btn) { font-size: 13px; border-radius: var(--r-s); }
+.nav-links a[aria-current="true"] { color: var(--lilac); }
+.lang-switch, .lang-switch a, .lang-switch span { border-radius: var(--r-s); }
+.nav-toggle { border-radius: var(--r); }
+@media (max-width: 1040px) { .nav-links { border-radius: var(--r-l); } .nav-links a:not(.btn) { font-size: 14px; } }
+
+/* ---------- Inicio: hero limpio estilo terminal ---------- */
+.home-hero { min-height: 100svh; display: flex; align-items: center; padding: 112px 0 72px; }
+.home-hero .hero-copy { width: min(calc(100% - 2 * var(--gutter)), var(--wrap)); }
+.hero-depth { position: absolute; inset: 0; }
+.home-hero .hero-static-bg {
+  background:
+    radial-gradient(48% 58% at 84% 42%, rgba(76, 29, 149, .5), transparent 70%),
+    radial-gradient(26% 30% at 90% 70%, rgba(124, 58, 237, .18), transparent 70%),
+    var(--black);
+}
+.home-hero .hero-shade { background: radial-gradient(70% 70% at 22% 50%, rgba(5,5,5,.82), rgba(5,5,5,.35) 60%, transparent 85%), linear-gradient(180deg, transparent 74%, var(--black)); }
+.home-hero .hero-title { margin-top: 18px; font-size: clamp(64px, 12vw, 156px); font-weight: 700; letter-spacing: -0.05em; line-height: .92; max-width: none; }
+.hero-person { margin-top: 26px; font-size: clamp(17px, 1.7vw, 21px); color: var(--ink); }
+.hero-role { margin-top: 6px; font-size: 13px; color: var(--muted); max-width: 80ch; }
+.home-hero .hero-l4 { margin-top: clamp(40px, 7vh, 64px); }
+.hero-status { margin-top: 8px; font-size: clamp(18px, 2.1vw, 26px); color: var(--ink); }
+.status-arrow { color: var(--lilac); }
+.status-project { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 180ms ease; }
+.status-project:hover { border-bottom-color: rgba(196, 181, 253, .6); }
+.grad-static { background: linear-gradient(100deg, #DDD6FE 0%, #C4B5FD 45%, #8B5CF6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad-word > span > span { padding-bottom: .06em; }
+.caret { display: inline-block; margin-left: 4px; color: var(--lilac); }
+.home-hero .hero-actions { margin-top: clamp(36px, 6vh, 52px); }
+
+/* ---------- Página de Vox-e: encabezado del proyecto ---------- */
+.voxe-hero { min-height: 0; padding: clamp(112px, 15vh, 150px) 0 clamp(64px, 8vw, 104px); }
+.voxe-hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.voxe-hero .device-card.hero-device { position: relative; right: auto; top: auto; width: auto; max-width: none; margin: 0; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 10px; font-size: 13px; color: var(--muted); text-decoration: none; transition: color 160ms ease; }
+.back-link:hover { color: var(--ink); }
+.voxe-hero .hero-title { margin-top: 18px; font-size: clamp(56px, 9vw, 116px); letter-spacing: -0.05em; line-height: .95; }
+.voxe-hero .project-status { display: block; margin-top: 16px; }
+.voxe-hero .hero-lede { margin-top: 16px; max-width: 52ch; font-size: clamp(15px, 1.4vw, 17px); color: var(--ink-2); }
+.voxe-hero .hero-actions { margin-top: 32px; }
+.components { margin-top: 44px; }
+.components-label { font-size: 12.5px; color: var(--muted); }
+.components-list { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 13px; color: var(--ink-2); }
+.components-list li:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--muted); }
+
+/* ---------- Proyectos: rejilla de líneas finas (cada proyecto es su propia celda, sin cajas anidadas) ---------- */
+.projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line-2); counter-reset: none; }
+.project { padding: 32px 0; border-bottom: 1px solid var(--line); }
+.project:not(.project-featured):nth-child(even) { padding-right: clamp(20px, 3vw, 40px); border-right: 1px solid var(--line); }
+.project:not(.project-featured):nth-child(odd) { padding-left: clamp(20px, 3vw, 40px); }
+.project-featured { grid-column: 1 / -1; padding: clamp(36px, 5vw, 56px) 0; }
+.project-head { display: flex; justify-content: space-between; gap: 16px; font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+.project-status { font-size: 12.5px; color: var(--muted); }
+.project-status.is-wip { color: var(--lilac); }
+.project-status.is-done { color: var(--ink); }
+.project-name { font-size: clamp(19px, 1.8vw, 23px); }
+.project-featured .project-name { font-size: clamp(36px, 5vw, 64px); letter-spacing: -0.04em; }
+.project-name a { color: inherit; text-decoration: none; }
+.project-name a:hover { text-decoration: underline; text-decoration-color: rgba(196, 181, 253, .6); text-underline-offset: 6px; }
+.project-line { margin-top: 10px; color: var(--ink-2); max-width: 58ch; }
+.project-featured .project-line { margin-top: 16px; font-size: clamp(15.5px, 1.5vw, 18px); max-width: 56ch; }
+.project-stack { margin-top: 18px; font-size: 13px; color: var(--ink-2); }
+.project-stack .k { color: var(--muted); }
+.project-notes { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.project-link { margin-top: 24px; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-height: 44px; color: var(--ink); text-decoration: none; font-size: 14px; }
+.project-link .prompt { color: var(--lilac); }
+.project-link .arrow { display: inline-block; transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .project-link:hover .arrow { transform: translateX(4px); }
+  .project-link:hover .label { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(196, 181, 253, .6); }
+}
+
+/* Proyecto destacado (Vox-e): a la izquierda qué es; a la derecha cómo fluye una llamada. */
+.project-steps-label { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+.project-steps ol { display: grid; border-top: 1px solid var(--line); }
+.project-steps li { display: grid; grid-template-columns: 2ch 1fr auto; gap: 14px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.project-steps .n { color: var(--lilac); }
+.project-steps .s { color: var(--ink); }
+.project-steps .w { color: var(--muted); font-size: 12px; }
+@media (min-width: 961px) {
+  .project-featured article { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "head head" "main steps" "link steps"; column-gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .project-featured .project-head { grid-area: head; }
+  .project-featured .project-main { grid-area: main; }
+  .project-featured .project-steps { grid-area: steps; align-self: end; }
+  .project-featured .project-link { grid-area: link; align-self: end; }
+}
+@media (max-width: 960px) { .project-steps { margin-top: 28px; } .project-link .prompt { flex-basis: 100%; } }
+
+/* ---------- Sobre mí y contacto ---------- */
+.about-v6 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: end; }
+.about-v6 .section-head { margin-bottom: 0; }
+.about-body p { color: var(--ink-2); max-width: 56ch; }
+.about-body p + p { margin-top: 16px; }
+.mail-link { margin-top: 8px; padding: 6px 0; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background: none; font-size: clamp(20px, 3.2vw, 36px); font-weight: 500; transition: border-color 180ms ease, transform 160ms var(--ease-out); }
+.mail-link:hover { background: none; border-bottom-color: var(--lilac); }
+.mail-link .arrow { color: var(--lilac); }
+.mail-note { margin-top: 14px; }
+
+/* ---------- ENTRADA DEL HERO (carga): profundidad + líneas que se escriben ----------
+   CSS puro: corre desde el primer pintado, aunque JavaScript no cargue. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-depth { animation: scene-in 1400ms var(--ease-out) both; }
+  .hero .hero-l1 .typed > span, .hero .hero-l4 .typed > span { animation: char-in 1ms linear both; animation-delay: calc(var(--base) + var(--n) * var(--per, 40ms)); }
+  .hero .hero-l1 { --base: 150ms; }
+  .hero .hero-l4 { --base: 780ms; }
+  .voxe-hero .hero-l1 { --per: 18ms; }
+  .home-hero .title-static { display: inline-block; animation: line-in 600ms var(--ease-out) 380ms both; }
+  .hero .hero-l3 { animation: line-in 560ms var(--ease-out) 520ms both; }
+  .hero .hero-l3b { animation: line-in 560ms var(--ease-out) 590ms both; }
+  .hero .hero-l5 { animation: line-in 560ms var(--ease-out) 1040ms both; }
+  .hero .hero-l6 { animation: line-in 560ms var(--ease-out) 1140ms both; }
+  .voxe-hero .hero-l2 { animation: line-in 600ms var(--ease-out) 420ms both; }
+  .voxe-hero .hero-l4 { animation: line-in 700ms var(--ease-out) 560ms both; }
+  .voxe-hero .hero-l5 { animation-delay: 720ms; }
+  .voxe-hero .hero-l6 { animation-delay: 820ms; }
+  .caret { animation: caret-blink 1.2s steps(1, end) infinite; }
+}
+@keyframes char-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes line-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+@keyframes scene-in { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
+@keyframes caret-blink { 50% { opacity: 0; } }
+
+/* ---------- SCROLL CRAFT del hero (solo escritorio): al bajar, el texto se aleja y el fondo se acerca.
+   CSS scroll-driven (corre en el compositor, sin JavaScript). Si el navegador no lo soporta, queda quieto. */
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .home-hero .hero-copy { animation: hero-recede linear both; animation-timeline: scroll(root block); animation-range: 0 85vh; }
+    .home-hero .hero-scene { animation: scene-recede linear both; animation-timeline: scroll(root block); animation-range: 0 100vh; }
+  }
+}
+@keyframes hero-recede { to { opacity: .1; transform: translate3d(0, -72px, 0); } }
+@keyframes scene-recede { to { opacity: .3; transform: scale(1.06); } }
+
+/* ---------- PROMPT REVEAL (el movimiento propio de Damusi) ----------
+   SiteEffects pone .motion-on en <html> y data-in en cada .reveal cuando entra en pantalla.
+   1) La línea de terminal se escribe letra por letra.  2) Título, texto y tarjetas aparecen por capas. */
+.motion-on .reveal { transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out), border-color 200ms ease, background-color 200ms ease; }
+.motion-on .reveal:not([data-in]) { opacity: 0; transform: translate3d(0, 16px, 0); }
+.motion-on .eyebrow.reveal:not([data-in]) { opacity: 1; transform: none; }
+.eyebrow .typed > span { transition: opacity 1ms linear; transition-delay: calc(var(--n) * 18ms); }
+.motion-on .eyebrow:not([data-in]) .typed > span { opacity: 0; transition: none; }
+@media (max-width: 960px), (pointer: coarse) {
+  .motion-on .reveal { transition-duration: 320ms, 320ms, 200ms, 200ms; }
+  .motion-on .reveal:not([data-in]) { transform: translate3d(0, 8px, 0); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .voxe-hero-grid, .about-v6 { grid-template-columns: 1fr; }
+  .voxe-hero .device-card.hero-device { width: auto; max-width: 560px; margin: 8px 0 0; }
+  .home-hero .hero-shade { background: linear-gradient(180deg, rgba(5,5,5,.05), rgba(5,5,5,.4) 60%, var(--black)); }
+  .home-hero .hero-static-bg { background: radial-gradient(80% 45% at 85% 18%, rgba(76, 29, 149, .55), transparent 72%), var(--black); }
+}
+@media (max-width: 720px) {
+  .projects-grid { grid-template-columns: 1fr; }
+  .project:not(.project-featured):nth-child(n) { padding: 28px 0; border-right: 0; }
+  .project-featured { padding: 32px 0; }
+}
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .home-hero { padding: 96px 0 56px; min-height: 92svh; }
+  .home-hero .hero-title { font-size: clamp(60px, 19vw, 96px); }
+  .hero-status { font-size: 17px; }
+  .site-header { inset: 0 0 auto; }
+  .nav-shell { padding: 8px 0; }
+}
+
+/* ---------- Movimiento reducido: todo estático ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .typed > span, .hero [class*="hero-l"], .hero-depth, .caret, .title-static { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+
+/* =====================================================================================
+   V6.2 — sin estela ni 3D; ShapeGrid en el inicio; botones y fotos con React Bits ligeros
+   ===================================================================================== */
+
+/* ---------- ShapeGrid: detrás del texto del inicio, nunca tapa clics ---------- */
+.home-grid { position: absolute; inset: 0; pointer-events: none; }
+.home-grid .shape-grid { position: absolute; inset: 0; }
+.home-hero .hero-static-bg { background: radial-gradient(40% 50% at 80% 40%, rgba(46, 16, 101, .35), transparent 70%), var(--black); }
+@media (max-width: 960px) { .home-hero .hero-static-bg { background: var(--black); } }
+
+/* ---------- Sistema único de botones (estilo terminal) ----------
+   Todos: Geist Mono, minúsculas, "$" delante, borde 1 px violeta, radio 4 px, 44 px de alto mínimo.
+   Principal = Star Border (destello en el borde). Secundario = mismo tamaño, borde simple, sin animación.
+   Hover: sube 1 px y el borde se aclara (180 ms, ease-out). Sin scale, sin rebote. */
+.btn {
+  min-height: 44px; padding: 0 18px; gap: 8px;
+  border: 1px solid rgba(124, 58, 237, .55); border-radius: 4px;
+  background: transparent; color: var(--white);
+  font-family: var(--font-mono); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: lowercase;
+  box-shadow: none;
+  transition: transform 180ms var(--ease-out), border-color 180ms ease, background-color 180ms ease, opacity 180ms ease;
+}
+.btn::before { content: "$"; color: var(--lilac); }
+.btn-primary { background: rgba(46, 16, 101, .45); border-color: #7C3AED; }
+.btn-ghost { background: transparent; border-color: rgba(124, 58, 237, .45); }
+.btn-small { min-height: 36px; padding: 0 14px; font-size: 13px; }
+@media (pointer: coarse) { .btn-small { min-height: 44px; } }
+.btn:active { transform: translateY(0); }
+.btn:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--lilac); }
+  .btn-primary:hover:not(:disabled), .btn-ghost:hover:not(:disabled) { background-color: rgba(46, 16, 101, .55); box-shadow: none; }
+  .btn.star-border:hover:not(:disabled) { background: rgba(196, 181, 253, .85); }
+}
+/* Star Border: el "$" va dentro del contenido, no sobre el marco. */
+.btn.star-border::before { content: none; }
+.star-border__inner::before { content: "$"; color: var(--lilac); }
+.btn.star-border:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+
+/* ---------- Decay Card: fotos de proyecto ---------- */
+.decay-card { position: relative; margin: 0; overflow: hidden; }
+.decay-card__media { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+.decay-card__veil { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; background: rgba(196, 181, 253, .14); }
+.decay-card .device-tag, .decay-card figcaption { z-index: 2; }
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Solo en escritorio la foto arranca un poco ampliada, para poder moverse sin salirse del marco. */
+  .decay-card__media { transform: scale(1.06); }
+}
+
+
+/* =====================================================================================
+   V6.3 — más legible en lo oscuro, un punto focal, tarjetas distintas, simulador y entrada a proyectos
+   ===================================================================================== */
+
+/* ---------- Contraste: texto secundario más claro (sigue oscuro, pero se lee) ----------
+   --muted #B4B9C1 sobre #050505 ≈ 10.4:1 (antes #9B9FA5 ≈ 7.7:1). Texto principal #FFFFFF / #E2E8F0 (≥ 16:1). */
+:root { --muted: #B4B9C1; }
+body { color: var(--ink-2); }
+.section-lead, .project-line, .about-body p, .mesa-practice, .hero-lede { color: var(--ink-2); }
+
+/* ---------- Inicio: punto focal (Damusi → Diego Alonso → "proyecto en proceso: vox-e") ---------- */
+.home-hero .hero-copy { isolation: isolate; }
+.home-hero .hero-copy::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: -6%; top: 2%; width: min(820px, 92%); height: 78%;
+  background: radial-gradient(closest-side, rgba(124, 58, 237, .22), rgba(46, 16, 101, .10) 55%, transparent 100%);
+}
+.home-hero .hero-title { color: var(--white); }
+.hero-person { font-size: clamp(20px, 2.2vw, 28px); font-weight: 600; color: var(--white); }
+.hero-role { color: var(--ink-2); }
+.hero-status { color: var(--white); }
+
+/* ---------- Proyectos: tarjetas con borde sutil, 3 formas distintas, sin rejilla de líneas ---------- */
+.projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); border-top: 0; }
+.projects-grid > li.project.project {
+  position: relative; padding: clamp(22px, 2.6vw, 32px); border: 1px solid var(--line-2); border-radius: 8px;
+  background: var(--black-2); overflow: hidden;
+}
+.projects-grid > li.project-featured.project, .projects-grid > li.project-media.project { grid-column: 1 / -1; }
+/* Brillo (spotlight) solo en la tarjeta destacada: Vox-e. Estático, sin JavaScript. */
+.projects-grid > li.project-featured.project { border-color: rgba(196, 181, 253, .4); padding: clamp(26px, 3.4vw, 44px); }
+.project-featured::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(60% 70% at 18% 0%, rgba(124, 58, 237, .20), transparent 70%);
+}
+.project-featured > article { position: relative; }
+.project-shot { margin-top: 0; aspect-ratio: 16 / 9; border-radius: 6px; }
+.project-noimage {
+  margin-top: 22px; display: grid; gap: 4px; padding: 16px; min-height: 92px; align-content: center;
+  border: 1px dashed var(--line-2); border-radius: 6px; font-size: 13px; color: var(--muted);
+}
+.project-noimage span:first-child { color: var(--lilac); }
+.project-text .project-name { font-size: clamp(18px, 1.6vw, 21px); }
+@media (min-width: 961px) {
+  .projects-grid > li.project-featured article {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-areas: "head head" "main shot" "main steps" "link steps"; row-gap: 20px;
+  }
+  .project-featured .project-shot { grid-area: shot; }
+  .project-featured .project-steps { align-self: start; }
+  .projects-grid > li.project-media article {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: clamp(32px, 5vw, 72px);
+    grid-template-areas: "head shot" "main shot" "link shot"; align-items: start;
+  }
+  .project-media .project-head { grid-area: head; }
+  .project-media .project-main { grid-area: main; }
+  .project-media .project-shot { grid-area: shot; align-self: center; }
+  .project-media .project-link { grid-area: link; }
+  .project-media .project-name { font-size: clamp(26px, 3vw, 38px); letter-spacing: -0.03em; }
+}
+@media (max-width: 960px) {
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-shot { margin-top: 22px; }
+}
+@media (max-width: 720px) {
+  .projects-grid { grid-template-columns: 1fr; }
+  .projects-grid > li.project.project { padding: 22px; }
+}
+
+/* ---------- Páginas de proyecto: estado con la palabra de acento ---------- */
+.project-state { margin-top: 14px; font-size: clamp(17px, 1.8vw, 22px); color: var(--white); }
+.voxe-hero .project-status { margin-top: 10px; }
+
+/* ---------- Simulador ---------- */
+.sim-hero .hero-lede p + p { margin-top: 8px; }
+.sim-meta { margin: 26px 0 0; display: grid; gap: 6px; font-size: 13.5px; }
+.sim-meta div { display: flex; flex-wrap: wrap; gap: 0 10px; }
+.sim-meta dt { color: var(--muted); }
+.sim-meta dd { margin: 0; color: var(--white); }
+.sim-shot { aspect-ratio: 1200 / 656; border-radius: 8px; align-self: center; }
+.sim-gif { margin: 0; max-width: 760px; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: var(--black); }
+.sim-gif img { display: block; width: 100%; height: auto; }
+.sim-gif figcaption { padding: 10px 14px; font-size: 12.5px; color: var(--ink-2); border-top: 1px solid var(--line); }
+.mesas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+.mesa { display: grid; gap: 18px; align-content: start; padding: clamp(20px, 2.4vw, 28px); border: 1px solid var(--line-2); border-radius: 8px; background: var(--black-2); }
+.mesa-n { font-size: 12.5px; color: var(--lilac); }
+.mesa-name { margin-top: 6px; font-size: clamp(18px, 1.7vw, 22px); }
+.mesa-practice { margin-top: 10px; }
+.mesa-shot { aspect-ratio: 16 / 8.5; border-radius: 6px; }
+.mesa-noimage { display: grid; place-items: center; min-height: 84px; border: 1px dashed var(--line-2); border-radius: 6px; font-size: 13px; color: var(--muted); }
+.sim-scope .section-head { margin-bottom: 0; }
+@media (max-width: 720px) { .mesas { grid-template-columns: 1fr; } }
+
+/* ---------- Tarjetas y listas: fade corto al entrar (≈ 280 ms), sin duplicar el "prompt reveal" ---------- */
+.motion-on .reveal.reveal-quick { transition-duration: 280ms, 280ms, 200ms, 200ms; }
+.motion-on .reveal.reveal-quick:not([data-in]) { transform: translate3d(0, 6px, 0); }
+
+/* ---------- Entrada a un proyecto en móvil / táctil: solo fade de 350 ms, sin subir ---------- */
+@media (prefers-reduced-motion: no-preference) and (max-width: 960px), (prefers-reduced-motion: no-preference) and (pointer: coarse) {
+  .voxe-hero [class*="hero-l"] { animation: fade-only 350ms var(--ease-out) both !important; }
+}
+@keyframes fade-only { from { opacity: 0; } to { opacity: 1; } }
+
+/* Capturas reales de proyecto: en color y con brillo normal (las fotos de stock siguen en gris). */
+.project-shot img { filter: grayscale(1) contrast(1.05); }
+.project-media .project-shot img, .sim-shot img, .mesa-shot img { filter: none; }
+/* Tarjetas sin captura: mismo alto en la fila y el recuadro "sin captura aún" siempre abajo. */
+.projects-grid > li.project-text > article { display: flex; flex-direction: column; height: 100%; }
+.project-text .project-main { margin-bottom: 22px; }
+.project-text .project-noimage { margin-top: auto; }
+
+/* Simulador: título más contenido (dos palabras largas) y botones con aire. */
+.sim-hero .hero-title { font-size: clamp(44px, 6.2vw, 88px); }
+.sim-hero .voxe-hero-grid { align-items: center; }
+.sim-hero .hero-actions { margin-top: 30px; }
+
+/* Simulador, ronda 1: capturas en dos columnas (sin hueco a la derecha) y mesas del mismo alto. */
+.sim-media { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.sim-media .section-head { margin-bottom: 0; }
+.sim-gif { max-width: 680px; }
+.mesa { display: flex; flex-direction: column; }
+.mesa-noimage, .mesa-shot { margin-top: auto; }
+.mesa-noimage { flex: 1; }
+@media (max-width: 960px) { .sim-media { grid-template-columns: 1fr; } }

@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Damusi — Applied AI, sized for the job · Vox-e</title>
+  <meta name="description" content="Damusi builds focused, applied AI systems. Vox-e, its current project, is a voice ordering agent: an ESP32 at the edge, small specialised models on a nearby brain, and a person on the line whenever it is not sure.">
+  <meta name="theme-color" content="#050505">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://damusi.dialonso.codes/">
+  <link rel="alternate" hreflang="en" href="https://damusi.dialonso.codes/">
+  <link rel="alternate" hreflang="es" href="https://damusi.dialonso.codes/es/">
+  <link rel="alternate" hreflang="x-default" href="https://damusi.dialonso.codes/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Damusi">
+  <meta property="og:title" content="Damusi — Vox-e, a voice ordering agent built honestly">
+  <meta property="og:description" content="Applied AI sized for the job: an ESP32 at the edge, small specialised models on a nearby brain, and a human whenever it is not sure.">
+  <meta property="og:url" content="https://damusi.dialonso.codes/">
+  <meta property="og:image" content="https://damusi.dialonso.codes/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Damusi wordmark and the text Vox-e on a black background with purple and blue light.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_MX">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Damusi — Vox-e, a voice ordering agent built honestly">
+  <meta name="twitter:description" content="An ESP32 at the edge, small specialised models on a nearby brain, and a human whenever it is not sure.">
+  <meta name="twitter:image" content="https://damusi.dialonso.codes/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Damusi wordmark and the text Vox-e on a black background with purple and blue light.">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header" data-header>
+    <nav class="nav-shell wrap" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Damusi, back to top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="#0A0A0C" stroke="rgba(226,232,240,.18)"/><circle cx="16" cy="16" r="3.6" fill="#8B5CF6"/><path d="M9.6 9.6a9 9 0 0 0 0 12.8M22.4 9.6a9 9 0 0 1 0 12.8" fill="none" stroke="#8B5CF6" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span>Damusi</span>
+      </a>
+      <ul class="nav-links" id="nav-links" data-nav-list>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#about">About</a></li>
+        <li class="nav-contact-mobile"><a href="#contact">Contact</a></li>
+        <li aria-hidden="true" class="nav-indicator-holder"><span class="nav-indicator" data-nav-indicator></span></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <span aria-current="page" lang="en">EN</span>
+          <a href="es/index.html" hreflang="es" lang="es" aria-label="Ver en español">ES</a>
+        </div>
+        <a class="btn btn-small btn-primary nav-cta-desktop" href="#contact">Contact</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu" data-nav-toggle>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" data-accent="purple" aria-labelledby="hero-title">
+      <div class="hero-scene" aria-hidden="true">
+        <div class="layer layer-horizon"><span class="aurora aurora-a"></span><span class="aurora aurora-b"></span><span class="aurora aurora-c"></span></div>
+        <div class="layer layer-mid">
+          <div class="grid-plane"></div>
+          <svg class="traces" viewBox="0 0 760 420" focusable="false">
+            <defs><linearGradient id="beamGrad" x1="0" x2="1"><stop offset="0" stop-color="#7000FF" stop-opacity="0"/><stop offset=".6" stop-color="#8B5CF6"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
+            <path d="M0 360 H220 L280 300 H520 L580 240 H760"/>
+            <path d="M0 300 H160 L230 230 H430 L500 160 H760"/>
+            <path d="M60 420 V380 L120 320 H360 L420 260 H640 L700 200 V0"/>
+            <path class="beam" d="M0 360 H220 L280 300 H520 L580 240 H760"/>
+            <path class="beam beam-2" d="M0 300 H160 L230 230 H430 L500 160 H760"/>
+            <path class="beam beam-3" d="M60 420 V380 L120 320 H360 L420 260 H640 L700 200 V0"/>
+          </svg>
+        </div>
+        <div class="layer layer-front">
+          <div class="device-card">
+            <div class="device-photo"><img src="assets/img/hero-esp32.webp" width="1400" height="933" alt="" fetchpriority="high" decoding="async"><span class="device-tag">ESP32 dev board</span></div>
+            <ol class="pipeline" data-pipeline>
+              <li class="pipeline-step"><span class="step-dot"></span><span class="step-name">Wake word &amp; audio</span><span class="step-where">ESP32-S3</span></li>
+              <li class="pipeline-step"><span class="step-dot"></span><span class="step-name">Stream over Wi&#8209;Fi</span><span class="step-where">ESP32-S3</span></li>
+              <li class="pipeline-step"><span class="step-dot"></span><span class="step-name">Speech to text</span><span class="step-where">Raspberry Pi</span></li>
+              <li class="pipeline-step"><span class="step-dot"></span><span class="step-name">Intent on a closed menu</span><span class="step-where">Raspberry Pi</span></li>
+              <li class="pipeline-step"><span class="step-dot"></span><span class="step-name">Reply through speaker</span><span class="step-where">Pi &rarr; ESP32</span></li>
+            </ol>
+            <div class="transcript"><p><span class="who">Caller</span> Two chicken tacos, please.</p><p><span class="who who-voxe">Vox-e</span> Two chicken tacos. Anything else?</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-copy wrap">
+        <p class="status-pill reveal"><span class="dot" aria-hidden="true"></span>Prototype stage &middot; research with sources</p>
+        <h1 class="hero-title reveal" id="hero-title"><span class="gradient-text">Applied AI, sized for the job.</span></h1>
+        <p class="hero-lede reveal">Damusi builds focused AI systems that solve one concrete problem on hardware a small business can actually own. Our current project is <strong class="nw">Vox-e</strong>: a voice agent that takes restaurant orders from a closed menu&nbsp;— and hands the call to a person the moment it is not sure.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#demo">Try the Vox-e demo</a>
+          <a class="btn btn-ghost" href="#how">How it works <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <figure class="hero-device-inline device-card" aria-labelledby="inline-cap">
+          <div class="device-photo"><img src="assets/img/hero-esp32.webp" width="1400" height="933" alt="An ESP32 development board on grid paper." loading="lazy" decoding="async"><span class="device-tag">ESP32 dev board</span></div>
+          <ol class="pipeline" data-pipeline>
+            <li class="pipeline-step"><span class="step-dot" aria-hidden="true"></span><span class="step-name">Wake word &amp; audio</span><span class="step-where">ESP32-S3</span></li>
+            <li class="pipeline-step"><span class="step-dot" aria-hidden="true"></span><span class="step-name">Stream over Wi&#8209;Fi</span><span class="step-where">ESP32-S3</span></li>
+            <li class="pipeline-step"><span class="step-dot" aria-hidden="true"></span><span class="step-name">Speech to text</span><span class="step-where">Raspberry Pi</span></li>
+            <li class="pipeline-step"><span class="step-dot" aria-hidden="true"></span><span class="step-name">Intent on a closed menu</span><span class="step-where">Raspberry Pi</span></li>
+            <li class="pipeline-step"><span class="step-dot" aria-hidden="true"></span><span class="step-name">Reply through speaker</span><span class="step-where">Pi &rarr; ESP32</span></li>
+          </ol>
+          <figcaption id="inline-cap" class="sr-only">The Vox-e pipeline: the ESP32-S3 handles wake word, audio and Wi-Fi streaming; a Raspberry Pi handles speech to text, intent on a closed menu, and the spoken reply.</figcaption>
+        </figure>
+
+        <p class="marquee-label reveal">Open components we are evaluating</p>
+      </div>
+      <div class="marquee reveal" aria-label="Open components we are evaluating">
+        <div class="marquee-track">
+          <span>ESP32-S3</span><span>ESP-SR WakeNet</span><span>ESP-SR MultiNet</span><span>TensorFlow Lite Micro</span><span>microWakeWord</span><span>Vosk</span><span>whisper.cpp</span><span>Piper TTS</span><span>Raspberry Pi 5</span><span>Asterisk</span>
+          <span aria-hidden="true">ESP32-S3</span><span aria-hidden="true">ESP-SR WakeNet</span><span aria-hidden="true">ESP-SR MultiNet</span><span aria-hidden="true">TensorFlow Lite Micro</span><span aria-hidden="true">microWakeWord</span><span aria-hidden="true">Vosk</span><span aria-hidden="true">whisper.cpp</span><span aria-hidden="true">Piper TTS</span><span aria-hidden="true">Raspberry Pi 5</span><span aria-hidden="true">Asterisk</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="section" id="problem" data-accent="blue" aria-labelledby="problem-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow reveal">01 &middot; The problem</p>
+          <h2 class="section-title reveal" id="problem-title">Two problems, stated honestly.</h2>
+        </header>
+        <div class="problem-grid">
+          <div class="problem-text reveal">
+            <h3>For the restaurant</h3>
+            <p>During a rush, the phone rings while every pair of hands is busy. Calls go unanswered, or orders are taken in a hurry and misheard. A small business cannot staff a call centre, and a generic chatbot that improvises answers is a liability, not a help.</p>
+            <h3>For the engineering</h3>
+            <p>A full language model does not fit on a microcontroller. The ESP32 has 520&nbsp;KB of on-chip SRAM<a class="cite" href="#src-1">[1]</a>; the ESP32-S3 has 512&nbsp;KB<a class="cite" href="#src-2">[2]</a>. Even a <em>small</em> speech-to-text model such as whisper.cpp &ldquo;tiny&rdquo; needs roughly 273&nbsp;MB of memory<a class="cite" href="#src-12">[12]</a>&nbsp;— about 500 times more.</p>
+            <p>General-purpose models like Claude run in the provider&rsquo;s cloud and are reached through an HTTPS API<a class="cite" href="#src-18">[18]</a>. They do not run inside an ESP32, and Vox-e does not pretend they do.</p>
+            <div class="callout">
+              <p class="callout-title">So we split the work.</p>
+              <p>The microcontroller does what it is good at: listening for a wake word, capturing clean audio, playing the reply and moving data over Wi&#8209;Fi. Understanding happens on a nearby Raspberry&nbsp;Pi or server, using small specialised models. A cloud LLM is optional&nbsp;— never required to take an order.</p>
+            </div>
+          </div>
+          <figure class="memory-chart card spot reveal" aria-labelledby="memory-title">
+            <figcaption>
+              <span class="chart-title" id="memory-title">Memory needed vs. memory available</span>
+              <span class="chart-sub">Logarithmic scale &middot; figures from the cited sources</span>
+            </figcaption>
+            <ul class="bars">
+              <li class="bar-row m-micro"><span class="bar-label">TFLM &ldquo;micro_speech&rdquo; model<a class="cite" href="#src-6">[6]</a></span><span class="bar-track" aria-hidden="true"><span class="bar-fill"></span></span><span class="bar-value">&lt; 20 kB</span></li>
+              <li class="bar-row m-esp is-limit"><span class="bar-label">ESP32 on-chip SRAM<a class="cite" href="#src-1">[1]</a></span><span class="bar-track" aria-hidden="true"><span class="bar-fill"></span></span><span class="bar-value">520 KB</span></li>
+              <li class="bar-row m-tiny"><span class="bar-label">whisper.cpp tiny, runtime<a class="cite" href="#src-12">[12]</a></span><span class="bar-track" aria-hidden="true"><span class="bar-fill"></span></span><span class="bar-value">~273 MB</span></li>
+              <li class="bar-row m-vosk"><span class="bar-label">Vosk small model, runtime<a class="cite" href="#src-13">[13]</a></span><span class="bar-track" aria-hidden="true"><span class="bar-fill"></span></span><span class="bar-value">~300 MB</span></li>
+              <li class="bar-row m-base"><span class="bar-label">whisper.cpp base, runtime<a class="cite" href="#src-12">[12]</a></span><span class="bar-track" aria-hidden="true"><span class="bar-fill"></span></span><span class="bar-value">~388 MB</span></li>
+              <li class="bar-row m-pi is-host"><span class="bar-label">Raspberry Pi 5, largest RAM option<a class="cite" href="#src-17">[17]</a></span><span class="bar-track" aria-hidden="true"><span class="bar-fill"></span></span><span class="bar-value">16 GB</span></li>
+            </ul>
+            <p class="chart-note">Everything to the right of the white ESP32 line cannot live on the microcontroller. General LLMs are larger still (typically gigabytes; varies by model&nbsp;— an estimate, not measured here).</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section section-alt" id="how" data-accent="purple" aria-labelledby="how-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow reveal">02 &middot; How Vox-e works</p>
+          <h2 class="section-title reveal" id="how-title">Six steps. Each one where it belongs.</h2>
+          <p class="section-lead reveal">Every step names the hardware it runs on and the real, open component we plan to evaluate for it.</p>
+        </header>
+        <div class="feature-grid">
+          <article class="feature-card card lift spot reveal">
+            <div class="feature-visual" aria-hidden="true">
+              <svg viewBox="0 0 220 120"><g class="fv-fill"><rect class="wave-bar" x="40" y="40" width="8" height="40" rx="4"/><rect class="wave-bar" x="60" y="25" width="8" height="70" rx="4"/><rect class="wave-bar" x="80" y="35" width="8" height="50" rx="4"/><rect class="wave-bar" x="100" y="15" width="8" height="90" rx="4"/><rect class="wave-bar" x="120" y="30" width="8" height="60" rx="4"/><rect class="wave-bar" x="140" y="42" width="8" height="36" rx="4"/><rect class="wave-bar" x="160" y="28" width="8" height="64" rx="4"/></g></svg>
+            </div>
+            <div class="feature-body">
+              <div class="feature-top"><h3>Listen</h3><span class="feature-num">01</span></div>
+              <span class="feature-where">On device &middot; ESP32-S3</span>
+              <p>A wake word or a button press. WakeNet runs on the ESP32 and ESP32-S3 and supports up to five wake words<a class="cite" href="#src-4">[4]</a>; microWakeWord builds custom ones for TensorFlow Lite Micro<a class="cite" href="#src-7">[7]</a>, packaged for ESPHome<a class="cite" href="#src-8">[8]</a>. Echo cancellation and voice detection come from ESP-SR<a class="cite" href="#src-3">[3]</a>.</p>
+            </div>
+          </article>
+          <article class="feature-card card lift spot reveal">
+            <div class="feature-visual" aria-hidden="true">
+              <svg viewBox="0 0 220 120"><circle class="fv-fill" cx="110" cy="96" r="7"/><path class="fv-stroke wifi-arc" d="M88 78a32 32 0 0 1 44 0"/><path class="fv-stroke wifi-arc a2" d="M72 62a54 54 0 0 1 76 0"/><path class="fv-stroke wifi-arc a3" d="M56 46a76 76 0 0 1 108 0"/></svg>
+            </div>
+            <div class="feature-body">
+              <div class="feature-top"><h3>Stream</h3><span class="feature-num">02</span></div>
+              <span class="feature-where">ESP32-S3 &rarr; local network</span>
+              <p>Compressed audio travels over Wi&#8209;Fi to the brain. The open-source XiaoZhi ESP32 project uses the same split: offline wake-up on the chip, Opus audio over WebSocket or MQTT&nbsp;+&nbsp;UDP, heavy models elsewhere<a class="cite" href="#src-9">[9]</a>.</p>
+            </div>
+          </article>
+          <article class="feature-card card lift spot reveal">
+            <div class="feature-visual" aria-hidden="true">
+              <svg viewBox="0 0 220 120"><rect class="fv-soft" x="30" y="22" width="160" height="76" rx="10"/><text class="fv-text" x="46" y="52">"two chicken</text><text class="fv-text" x="46" y="74">  tacos please"</text><rect class="fv-fill" x="166" y="62" width="3" height="16"/></svg>
+            </div>
+            <div class="feature-body">
+              <div class="feature-top"><h3>Transcribe</h3><span class="feature-num">03</span></div>
+              <span class="feature-where">Brain &middot; Raspberry Pi 5 or server</span>
+              <p>Vosk&rsquo;s small models are around 50&nbsp;MB and need about 300&nbsp;MB at runtime, including a Spanish model<a class="cite" href="#src-13">[13]</a>; whisper.cpp &ldquo;tiny&rdquo; and &ldquo;base&rdquo; are alternatives<a class="cite" href="#src-12">[12]</a>. Accuracy in a noisy kitchen is still to be measured.</p>
+            </div>
+          </article>
+          <article class="feature-card card lift spot reveal">
+            <div class="feature-visual" aria-hidden="true">
+              <svg viewBox="0 0 220 120"><rect class="fv-soft" x="20" y="24" width="84" height="28" rx="14"/><text class="fv-text" x="34" y="43">add_item</text><rect class="fv-soft" x="116" y="24" width="84" height="28" rx="14"/><text class="fv-text" x="136" y="43">qty: 2</text><rect class="fv-stroke" x="46" y="68" width="128" height="28" rx="14"/><text class="fv-text" x="64" y="87">chicken_taco</text></svg>
+            </div>
+            <div class="feature-body">
+              <div class="feature-top"><h3>Understand</h3><span class="feature-num">04</span></div>
+              <span class="feature-where">Brain &middot; small specialised model</span>
+              <p>An intent classifier and slot filler map the sentence to the menu. Snips showed private, on-device language understanding is practical<a class="cite" href="#src-16">[16]</a>; DistilBERT is 40% smaller than BERT and keeps 97% of its language understanding<a class="cite" href="#src-15">[15]</a>. No general LLM needed.</p>
+            </div>
+          </article>
+          <article class="feature-card card lift spot reveal">
+            <div class="feature-visual" aria-hidden="true">
+              <svg viewBox="0 0 220 120"><path class="fv-stroke" d="M70 50h18l24-20v60l-24-20H70z"/><path class="fv-stroke wifi-arc" d="M128 46a20 20 0 0 1 0 28"/><path class="fv-stroke wifi-arc a2" d="M140 36a34 34 0 0 1 0 48"/></svg>
+            </div>
+            <div class="feature-body">
+              <div class="feature-top"><h3>Respond</h3><span class="feature-num">05</span></div>
+              <span class="feature-where">Brain &rarr; ESP32 speaker</span>
+              <p>The reply is spoken with Piper, a fast local neural text-to-speech engine<a class="cite" href="#src-14">[14]</a>, and the confirmed order becomes a kitchen ticket after a read-back.</p>
+            </div>
+          </article>
+          <article class="feature-card card lift spot reveal">
+            <div class="feature-visual" aria-hidden="true">
+              <svg viewBox="0 0 220 120"><circle class="fv-soft" cx="70" cy="48" r="14"/><path class="fv-soft" d="M44 96c4-16 14-24 26-24s22 8 26 24"/><path class="fv-stroke" d="M112 60h52m-14-14 14 14-14 14"/><circle class="fv-stroke" cx="184" cy="48" r="14"/><path class="fv-stroke" d="M158 96c4-16 14-24 26-24s22 8 26 24"/></svg>
+            </div>
+            <div class="feature-body">
+              <div class="feature-top"><h3>Hand off</h3><span class="feature-num">06</span></div>
+              <span class="feature-where">Always available</span>
+              <p>Two misunderstandings in a row, a request for a person, or an unusual order and the call goes to staff with the partial order attached. No guessing.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="section" id="architecture" data-accent="blue" aria-labelledby="arch-title">
+      <div class="wrap">
+        <div class="arch-top">
+          <header class="section-head">
+            <p class="eyebrow reveal">03 &middot; Architecture</p>
+            <h2 class="section-title reveal" id="arch-title">What fits where.</h2>
+            <p class="section-lead reveal">Three tiers. Only the first is a microcontroller. The third is optional and off by default.</p>
+          </header>
+          <figure class="photo-frame reveal">
+            <img src="assets/img/architecture-raspberry-pi.webp" width="1200" height="800" alt="A Raspberry Pi single-board computer on a dark table." loading="lazy" decoding="async">
+            <figcaption>The brain: a Raspberry Pi-class computer</figcaption>
+          </figure>
+        </div>
+
+        <div class="tiers reveal" role="list">
+          <article class="tier card spot" role="listitem">
+            <p class="tier-kicker">Tier 1 &middot; Edge</p>
+            <h3>ESP32-S3 device</h3>
+            <ul><li>Microphone and speaker (I&sup2;S)</li><li>Wake word, echo cancellation, VAD</li><li>Wi&#8209;Fi audio streaming</li><li>Button and status light</li><li>Optional: GSM module for a phone line</li></ul>
+          </article>
+          <div class="tier-link l1" aria-hidden="true"><svg viewBox="0 0 96 4" preserveAspectRatio="none"><path class="wire" d="M0 2H96"/><path class="pulse" d="M0 2H96"/></svg><span>Wi&#8209;Fi &middot; TLS</span></div>
+          <article class="tier tier-brain card spot" role="listitem">
+            <p class="tier-kicker">Tier 2 &middot; Brain</p>
+            <h3>Raspberry Pi 5 or small server</h3>
+            <ul><li>Speech to text</li><li>Intent classifier and slot filler</li><li>Order state machine and closed menu</li><li>Text to speech</li><li>Kitchen ticket and human handoff</li></ul>
+          </article>
+          <div class="tier-link l2" aria-hidden="true"><svg viewBox="0 0 96 4" preserveAspectRatio="none"><path class="wire" d="M0 2H96"/><path class="pulse" d="M0 2H96"/></svg><span>HTTPS &middot; opt-in</span></div>
+          <article class="tier tier-cloud card" role="listitem">
+            <p class="tier-kicker">Tier 3 &middot; Optional cloud</p>
+            <h3>External services</h3>
+            <ul><li>LLM API (e.g. Claude) for free-form fallback text</li><li>Telephony provider or SIP trunk</li><li>Never required to take an order</li></ul>
+          </article>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="fit-table">
+            <caption>Capability by location, with evidence</caption>
+            <thead><tr><th scope="col">Capability</th><th scope="col">Runs on</th><th scope="col">Fits on the ESP32?</th><th scope="col">Evidence</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Wake word detection</th><td>ESP32 / ESP32-S3</td><td><span class="fit fit-yes">Yes</span></td><td>WakeNet<a class="cite" href="#src-4">[4]</a>, microWakeWord<a class="cite" href="#src-7">[7]</a></td></tr>
+              <tr><th scope="row">Tiny keyword spotting</th><td>ESP32 family</td><td><span class="fit fit-yes">Yes</span></td><td>micro_speech, &lt;&nbsp;20&nbsp;kB model, 2 words<a class="cite" href="#src-6">[6]</a></td></tr>
+              <tr><th scope="row">Fixed voice commands</th><td>ESP32-S3</td><td><span class="fit fit-partial">With limits</span></td><td>MultiNet: up to 200 commands per the docs<a class="cite" href="#src-5">[5]</a>, 300 per the repository<a class="cite" href="#src-3">[3]</a>. To verify on hardware.</td></tr>
+              <tr><th scope="row">Echo cancellation, VAD</th><td>ESP32-S3</td><td><span class="fit fit-yes">Yes</span></td><td>ESP-SR audio front-end<a class="cite" href="#src-3">[3]</a></td></tr>
+              <tr><th scope="row">Audio over Wi&#8209;Fi</th><td>ESP32-S3</td><td><span class="fit fit-yes">Yes</span></td><td>XiaoZhi ESP32<a class="cite" href="#src-9">[9]</a></td></tr>
+              <tr><th scope="row">Phone line (GSM)</th><td>ESP32 + SIM800 module</td><td><span class="fit fit-partial">Needs a module</span></td><td>LilyGO T-Call<a class="cite" href="#src-10">[10]</a>, SIMCom PCM note<a class="cite" href="#src-11">[11]</a></td></tr>
+              <tr><th scope="row">Open speech to text</th><td>Raspberry Pi / server</td><td><span class="fit fit-no">No</span></td><td>~273&ndash;388&nbsp;MB<a class="cite" href="#src-12">[12]</a>, ~300&nbsp;MB<a class="cite" href="#src-13">[13]</a></td></tr>
+              <tr><th scope="row">Intent classification</th><td>Raspberry Pi / server</td><td><span class="fit fit-partial">Tiny versions, unverified</span></td><td>Snips<a class="cite" href="#src-16">[16]</a>, DistilBERT<a class="cite" href="#src-15">[15]</a></td></tr>
+              <tr><th scope="row">Text to speech</th><td>Raspberry Pi / server</td><td><span class="fit fit-no">No</span></td><td>Piper<a class="cite" href="#src-14">[14]</a></td></tr>
+              <tr><th scope="row">General LLM (Claude)</th><td>Provider cloud, via API</td><td><span class="fit fit-no">No</span></td><td>Claude API<a class="cite" href="#src-18">[18]</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="paths">
+          <article class="path card lift spot reveal">
+            <p class="path-kicker">Phone path A</p>
+            <h3>The line ends at the device</h3>
+            <p>An ESP32 board with a SIM800 GSM module, such as the LilyGO T-Call<a class="cite" href="#src-10">[10]</a>, can place and receive calls; SIMCom documents a PCM audio interface for the module<a class="cite" href="#src-11">[11]</a>. Caveat: SIM800 is a 2G module, and 2G networks are being retired in several countries. Local coverage must be verified before buying hardware.</p>
+          </article>
+          <article class="path path-recommended card lift spot reveal">
+            <p class="path-kicker">Phone path B &middot; preferred for a first pilot</p>
+            <h3>The line ends at the brain</h3>
+            <p>Calls arrive over SIP at an open-source PBX such as Asterisk<a class="cite" href="#src-20">[20]</a>, or through a telephony provider that streams live call audio over WebSockets<a class="cite" href="#src-19">[19]</a>. The ESP32 becomes the counter device: speaker, button and order alerts. Provider costs have not been evaluated.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO -->
+    <section class="section section-alt" id="demo" data-accent="purple" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="demo-intro">
+          <header class="section-head">
+            <p class="eyebrow reveal">04 &middot; Example</p>
+            <h2 class="section-title reveal" id="demo-title">Vox-e takes an order.</h2>
+            <p class="section-lead reveal">A simulated call to a <strong>fictional</strong> restaurant. Type as a caller would, or use the suggestions. The logic runs entirely in your browser&nbsp;— nothing is sent anywhere.</p>
+          </header>
+          <figure class="photo-frame reveal">
+            <img src="assets/img/demo-order-counter.webp" width="1200" height="900" alt="Empty wooden bar stools along a restaurant counter, with no people." loading="lazy" decoding="async">
+            <figcaption>Stock photo &middot; not the example restaurant</figcaption>
+          </figure>
+        </div>
+
+        <div class="demo reveal">
+          <div class="demo-call card">
+            <div class="demo-call-head">
+              <div>
+                <p class="demo-name">Example Restaurant <span class="muted">&middot; fictional</span></p>
+                <p class="demo-status" data-status aria-live="polite">Call connected</p>
+              </div>
+              <button class="btn btn-small btn-ghost" type="button" data-reset>Restart call</button>
+            </div>
+            <ol class="chat" data-chat aria-live="polite" aria-label="Call transcript"></ol>
+            <noscript><p class="noscript-note">The interactive demo needs JavaScript. Everything else on this page works without it.</p></noscript>
+            <div class="suggestions" data-suggestions aria-label="Suggested phrases">
+              <button type="button" class="suggestion">Two chicken tacos, please</button>
+              <button type="button" class="suggestion">Add a horchata</button>
+              <button type="button" class="suggestion">How much is that?</button>
+              <button type="button" class="suggestion">Do you have sushi?</button>
+              <button type="button" class="suggestion">Remove one taco</button>
+              <button type="button" class="suggestion">That&rsquo;s all</button>
+              <button type="button" class="suggestion">Can I talk to a person?</button>
+            </div>
+            <form class="composer" data-composer autocomplete="off">
+              <label class="sr-only" for="caller-input">What the caller says</label>
+              <input id="caller-input" name="utterance" type="text" maxlength="160" placeholder="Say something as the caller&hellip;" data-input>
+              <button class="btn btn-primary btn-small" type="submit">Send</button>
+            </form>
+            <p class="demo-disclaimer">Simulated demo &middot; local JavaScript only &middot; no audio, no network requests.</p>
+          </div>
+          <aside class="demo-side" aria-label="Order details">
+            <div class="panel card"><p class="panel-title">Closed menu</p><ul class="menu-list" data-menu></ul><p class="panel-note">Prices are set and confirmed by restaurant staff. This demo never quotes or invents prices.</p></div>
+            <div class="panel card"><div class="panel-row"><p class="panel-title">Order ticket</p><span class="ticket-state" data-ticket-state>Open</span></div><ul class="ticket" data-ticket><li class="ticket-empty">No items yet</li></ul></div>
+            <div class="panel card"><p class="panel-title">How Vox-e decided</p><ol class="trace" data-trace><li class="trace-empty">Each turn shows the detected intent and the action taken.</li></ol></div>
+          </aside>
+        </div>
+
+        <div class="rules">
+          <div class="rule reveal"><h3>Closed menu</h3><p>Only items on the list can be ordered. Anything else gets a polite &ldquo;not on our menu&rdquo; and the list of options.</p></div>
+          <div class="rule reveal"><h3>No invented prices</h3><p>Vox-e never states a price it was not given. Staff confirm the total before the order is placed.</p></div>
+          <div class="rule reveal"><h3>A human when unsure</h3><p>Two misunderstandings in a row, or a request for a person, and the call is handed to staff with the partial order attached.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="section" id="roadmap" data-accent="blue" aria-labelledby="roadmap-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow reveal">05 &middot; Roadmap</p>
+          <h2 class="section-title reveal" id="roadmap-title">From research to a real counter.</h2>
+          <p class="section-lead reveal">No dates are promised. Each phase ends with measured results, not estimates.</p>
+        </header>
+        <ol class="roadmap">
+          <li class="phase reveal is-done"><span class="phase-state">Done</span><h3>Phase 0 &middot; Research and concept</h3><p>Hardware limits, candidate models and architecture documented with sources. Interactive concept demo and this website.</p></li>
+          <li class="phase reveal is-next"><span class="phase-state">Next</span><h3>Phase 1 &middot; Bench prototype</h3><p>ESP32-S3 board with microphone and speaker, on-device wake word, audio streamed to a Raspberry Pi running speech to text and text to speech. Measure latency and accuracy.</p></li>
+          <li class="phase reveal"><span class="phase-state">Planned</span><h3>Phase 2 &middot; Order engine</h3><p>Closed-menu intent model, quantity and item slots, read-back confirmation, human handoff and a kitchen ticket screen.</p></li>
+          <li class="phase reveal"><span class="phase-state">Planned</span><h3>Phase 3 &middot; Telephony</h3><p>Connect real phone calls through SIP. Evaluate the on-device GSM path against local network coverage.</p></li>
+          <li class="phase reveal"><span class="phase-state">Planned</span><h3>Phase 4 &middot; Pilot</h3><p>One restaurant, with its owner&rsquo;s consent, its real menu and prices entered by the owner, and staff always in the loop.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section class="section section-alt" id="security" data-accent="purple" aria-labelledby="security-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow reveal">06 &middot; Security</p>
+          <h2 class="section-title reveal" id="security-title">Private by default. No shortcuts.</h2>
+        </header>
+        <div class="security-grid">
+          <div class="security-col card spot reveal">
+            <h3>This website</h3>
+            <ul class="checklist">
+              <li>Static files only. No cookies, analytics, trackers, CDNs or third-party scripts; fonts and images are self-hosted.</li>
+              <li>A strict Content Security Policy<a class="cite" href="#src-22">[22]</a> blocks every network request from scripts (<code>connect-src 'none'</code>), so the demo cannot send data even by mistake.</li>
+              <li>HTTPS only, enforced by the host, with HSTS.</li>
+              <li>The contact form is a visual demo and submits nothing.</li>
+            </ul>
+            <ul class="header-list" aria-label="HTTP security headers set by the host">
+              <li><b>Strict-Transport-Security</b>: max-age=31536000; includeSubDomains; preload</li>
+              <li><b>Content-Security-Policy</b>: default-src 'self'; connect-src 'none'; frame-ancestors 'none'; &hellip;</li>
+              <li><b>X-Frame-Options</b>: DENY &middot; <b>X-Content-Type-Options</b>: nosniff</li>
+              <li><b>Referrer-Policy</b>: strict-origin-when-cross-origin</li>
+              <li><b>Permissions-Policy</b>: camera=(), microphone=(), geolocation=(), payment=()</li>
+            </ul>
+          </div>
+          <div class="security-col card spot reveal">
+            <h3>Vox-e, by design <span class="muted">(planned)</span></h3>
+            <ul class="checklist">
+              <li>Encrypted transport between device and brain.</li>
+              <li>Secure Boot and Flash Encryption on the ESP32-S3<a class="cite" href="#src-21">[21]</a>.</li>
+              <li>No API keys in firmware: each device gets its own revocable credential.</li>
+              <li>Audio is processed and discarded. No recordings without clear notice and consent.</li>
+              <li>Local-first: an order can be taken with no cloud service at all.</li>
+              <li>A person is always one sentence away.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq" data-accent="blue" aria-labelledby="faq-title">
+      <div class="wrap faq-layout">
+        <div class="faq-intro">
+          <p class="eyebrow reveal">07 &middot; FAQ</p>
+          <h2 class="section-title reveal" id="faq-title">Straight answers.</h2>
+          <p class="section-lead reveal">If something here is still a plan, we say so.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details><summary>Does Claude, or any large language model, run on the ESP32?<span class="plus" aria-hidden="true">+</span></summary><p>No. The ESP32 has 520&nbsp;KB of SRAM<a class="cite" href="#src-1">[1]</a>. Large models run in the provider&rsquo;s cloud through an API<a class="cite" href="#src-18">[18]</a>. In Vox-e, the microcontroller handles audio and the wake word; understanding happens on a Raspberry Pi or server.</p></details>
+          <details><summary>Does Vox-e need the internet to take an order?<span class="plus" aria-hidden="true">+</span></summary><p>It is designed not to. Speech to text, intent and text to speech are planned to run on a local Raspberry Pi. A cloud LLM is optional and off by default.</p></details>
+          <details><summary>Does the demo on this page send my text anywhere?<span class="plus" aria-hidden="true">+</span></summary><p>No. It is local JavaScript, and the page&rsquo;s Content Security Policy blocks all network requests from scripts. Reload the page and it is gone.</p></details>
+          <details><summary>Is the example restaurant real?<span class="plus" aria-hidden="true">+</span></summary><p>No. &ldquo;Example Restaurant&rdquo; and its menu are fictional and have no prices. A real pilot will use a real menu and prices entered by the owner, only with their consent.</p></details>
+          <details><summary>What happens when Vox-e does not understand?<span class="plus" aria-hidden="true">+</span></summary><p>It asks once. If it still does not understand, or the caller asks for a person, it transfers the call to staff with the partial order attached.</p></details>
+          <details><summary>Will calls be recorded?<span class="plus" aria-hidden="true">+</span></summary><p>The plan is no: audio is processed and discarded. Any recording, for example to improve accuracy, would require clear notice and consent first.</p></details>
+          <details><summary>Can I try it with a real phone call?<span class="plus" aria-hidden="true">+</span></summary><p>Not yet. Vox-e is in the research and prototype stage. The roadmap above lists what comes next.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section section-alt" id="about" data-accent="purple" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <figure class="photo-frame reveal">
+          <img src="assets/img/about-breadboard.webp" width="1200" height="800" alt="A breadboard with electronic components and colourful jumper wires." loading="lazy" decoding="async">
+          <figcaption>Prototyping, one wire at a time</figcaption>
+        </figure>
+        <div class="about-copy">
+          <p class="eyebrow reveal">08 &middot; About</p>
+          <h2 class="section-title reveal" id="about-title">Who is behind Damusi.</h2>
+          <p class="about-lead reveal">Damusi is the project of Diego Alonso Martínez Calvillo, a Computer Systems Engineering student at CUCosta, University of Guadalajara.</p>
+          <p class="reveal">Vox-e is his current applied-AI project: a careful look at what small hardware can really do, and an honest design for what it cannot.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact" data-accent="blue" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow reveal">09 &middot; Contact</p>
+          <h2 class="section-title reveal" id="contact-title">Build it with us.</h2>
+          <p class="section-lead reveal">We are looking for one restaurant to pilot Vox-e, and for people who enjoy embedded systems and speech AI.</p>
+          <a class="mail-link reveal" href="mailto:hello@dialonso.codes">hello@dialonso.codes <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <p class="mail-note reveal">Opens your own email app. Nothing is sent from this page.</p>
+        </div>
+        <form class="contact-form card reveal" data-contact novalidate>
+          <p class="form-banner" role="note"><strong>Demo &mdash; no data is sent.</strong> This form is visual only. Please write to hello@dialonso.codes.</p>
+          <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name" maxlength="80"></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="120"></div>
+          <div class="field"><label for="c-message">Message</label><textarea id="c-message" name="message" rows="4" maxlength="1000"></textarea></div>
+          <button class="btn btn-primary" type="submit">Send (demo)</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="section" id="sources" data-accent="purple" aria-labelledby="sources-title">
+      <div class="wrap">
+        <h2 class="sources-title" id="sources-title">Sources</h2>
+        <p class="sources-note">Figures on this page come from these documents, retrieved December 2026. Anything not covered here is marked as an estimate or as still to be verified.</p>
+        <ol class="sources-list">
+          <li id="src-1"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/memory-types.html" rel="noopener noreferrer">ESP-IDF Programming Guide &mdash; Memory Types (ESP32)</a></li>
+          <li id="src-2"><a href="https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf" rel="noopener noreferrer">ESP32-S3 Series Datasheet (Espressif)</a></li>
+          <li id="src-3"><a href="https://github.com/espressif/esp-sr" rel="noopener noreferrer">ESP-SR: Espressif speech recognition framework</a></li>
+          <li id="src-4"><a href="https://docs.espressif.com/projects/esp-sr/en/latest/esp32s3/wake_word_engine/README.html" rel="noopener noreferrer">ESP-SR &mdash; WakeNet wake word model</a></li>
+          <li id="src-5"><a href="https://docs.espressif.com/projects/esp-sr/en/latest/esp32s3/speech_command_recognition/README.html" rel="noopener noreferrer">ESP-SR &mdash; MultiNet command word recognition</a></li>
+          <li id="src-6"><a href="https://github.com/tensorflow/tflite-micro/tree/main/tensorflow/lite/micro/examples/micro_speech" rel="noopener noreferrer">TensorFlow Lite Micro &mdash; micro_speech example</a></li>
+          <li id="src-7"><a href="https://github.com/kahrendt/microWakeWord" rel="noopener noreferrer">microWakeWord</a></li>
+          <li id="src-8"><a href="https://esphome.io/components/micro_wake_word.html" rel="noopener noreferrer">ESPHome &mdash; Micro Wake Word component</a></li>
+          <li id="src-9"><a href="https://github.com/78/xiaozhi-esp32" rel="noopener noreferrer">XiaoZhi ESP32 &mdash; open-source voice chatbot</a></li>
+          <li id="src-10"><a href="https://github.com/Xinyuan-LilyGO/LilyGo-T-Call-SIM800" rel="noopener noreferrer">LilyGO T-Call SIM800 (ESP32 + SIM800L)</a></li>
+          <li id="src-11"><a href="https://www.simcom.com/product/SIM800.html" rel="noopener noreferrer">SIMCom SIM800 product page and application notes</a></li>
+          <li id="src-12"><a href="https://github.com/ggml-org/whisper.cpp" rel="noopener noreferrer">whisper.cpp &mdash; memory usage table</a></li>
+          <li id="src-13"><a href="https://alphacephei.com/vosk/models" rel="noopener noreferrer">Vosk speech recognition models</a></li>
+          <li id="src-14"><a href="https://github.com/OHF-Voice/piper1-gpl" rel="noopener noreferrer">Piper &mdash; fast local neural text-to-speech</a></li>
+          <li id="src-15"><a href="https://arxiv.org/abs/1910.01108" rel="noopener noreferrer">Sanh et al., &ldquo;DistilBERT&rdquo;, arXiv:1910.01108</a></li>
+          <li id="src-16"><a href="https://arxiv.org/abs/1805.10190" rel="noopener noreferrer">Coucke et al., &ldquo;Snips Voice Platform&rdquo;, arXiv:1805.10190</a></li>
+          <li id="src-17"><a href="https://www.raspberrypi.com/products/raspberry-pi-5/" rel="noopener noreferrer">Raspberry Pi 5 &mdash; product page</a></li>
+          <li id="src-18"><a href="https://docs.anthropic.com/en/api/overview" rel="noopener noreferrer">Anthropic &mdash; Claude API overview</a></li>
+          <li id="src-19"><a href="https://www.twilio.com/docs/voice/media-streams" rel="noopener noreferrer">Twilio &mdash; Media Streams overview</a></li>
+          <li id="src-20"><a href="https://docs.asterisk.org/" rel="noopener noreferrer">Asterisk documentation</a></li>
+          <li id="src-21"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/security/security.html" rel="noopener noreferrer">ESP-IDF &mdash; Security overview (ESP32-S3)</a></li>
+          <li id="src-22"><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP" rel="noopener noreferrer">MDN &mdash; Content Security Policy</a></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p><strong>Damusi</strong> &middot; Applied AI. Vox-e is a Damusi project in prototype stage.</p>
+        <p>&copy; 2026 Damusi &middot; No cookies. No tracking.</p>
+      </div>
+      <div class="footer-credits">
+        <p>Layout structure adapted from the <a href="https://github.com/ali-abassi/aster-landing-page-template" rel="noopener noreferrer">Aster Landing Page Template</a> (MIT). Fonts: Geist (SIL OFL 1.1). Photos from <a href="https://unsplash.com/license" rel="noopener noreferrer">Unsplash</a> (Unsplash License); full credits in the project README.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toaster" data-toaster aria-live="polite"></div>
+  <div class="cursor-glow" aria-hidden="true" data-cursor-glow></div>
+  <div class="cursor-ring" aria-hidden="true" data-cursor-ring><i></i><i></i><i></i><i></i></div>
+</body>
+</html>

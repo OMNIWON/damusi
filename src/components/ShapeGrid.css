@@ -1,0 +1,18 @@
+/* ShapeGrid (React Bits, MIT + Commons Clause): estilos del registro oficial.
+   Cambio Damusi: pointer-events: none → la rejilla nunca tapa clics ni texto.
+   (El brillo al pasar el ratón sigue funcionando: el componente escucha el ratón en la ventana.) */
+.shape-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shape-grid-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transform-origin: 0 0;
+}

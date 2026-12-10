@@ -1,0 +1,48 @@
+/* Star Border (React Bits, MIT + Commons Clause), diseño CSS adaptado a Damusi.
+   El botón tiene 1 px de "marco" violeta; detrás, dos destellos lila recorren el borde
+   (arriba hacia la derecha, abajo hacia la izquierda) con transform + opacity. */
+.btn.star-border {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1px;
+  border: 0;
+  background: rgba(124, 58, 237, .5); /* marco: violeta #7C3AED (el destello lila resalta encima) */
+}
+.star-border__glow {
+  position: absolute;
+  z-index: 0;
+  width: 300%;
+  height: 50%;
+  border-radius: 50%;
+  opacity: 1;
+  background: radial-gradient(circle, #FFFFFF 0%, #DDD6FE 5%, transparent 14%);
+  pointer-events: none;
+}
+.star-border__glow--bottom { bottom: -11px; right: -250%; }
+.star-border__glow--top { top: -11px; left: -250%; }
+.star-border__inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 3px;
+  background: #12072A; /* #2E1065 al ~35 % sobre negro: fondo morado oscuro */
+  color: #FFFFFF;
+}
+.btn-small.star-border .star-border__inner { min-height: 36px; padding: 0 14px; }
+@media (pointer: coarse) { .btn-small.star-border .star-border__inner { min-height: 42px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .star-border__glow--bottom { animation: star-bottom 5s linear infinite alternate; }
+  .star-border__glow--top { animation: star-top 5s linear infinite alternate; }
+}
+@keyframes star-bottom { from { transform: translate3d(0, 0, 0); opacity: 1; } to { transform: translate3d(-100%, 0, 0); opacity: .35; } }
+@keyframes star-top { from { transform: translate3d(0, 0, 0); opacity: 1; } to { transform: translate3d(100%, 0, 0); opacity: .35; } }
+
+.btn.star-border:disabled .star-border__glow { animation: none; opacity: 0; }

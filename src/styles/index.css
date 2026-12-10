@@ -1,0 +1,26 @@
+/* Punto de entrada de estilos.
+   1) Tailwind CSS v4 (utilidades que usan los componentes de Magic UI y React Bits).
+   2) CSS mínimo de Lenis (scroll suave, solo se activa en escritorio).
+   3) Estilos propios del sitio (portados de la V3), sin capa: ganan sobre Tailwind.
+   4) v6.css: la capa de pulido V6 (una sola tipografía mono, superficies neutras, movimiento propio). */
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+@import "./site.css";
+@import "./v6.css";
+@import "../components/StarBorder.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Animación del Marquee de Magic UI (la agregó el CLI de shadcn). */
+@theme inline {
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - var(--gap))); }
+  }
+  @keyframes marquee-vertical {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100% - var(--gap))); }
+  }
+}
