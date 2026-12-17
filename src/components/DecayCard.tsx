@@ -21,7 +21,7 @@ interface DecayCardProps {
   tilt?: number; // grados máximos de giro
   className?: string;
   children?: ReactNode; // extras dentro del marco (por ejemplo, la etiqueta de la placa)
-  cursorLabel?: string; // si se da, el TargetCursor (páginas de proyecto) se engancha a la foto
+  cursorLabel?: string; // si se da, el cursor global se engancha a la foto (data-cursor) con esa etiqueta
 }
 
 const soften = (value: number, bound: number) => Math.max(-bound, Math.min(bound, value));
@@ -79,7 +79,7 @@ export default function DecayCard({ src, width, height, alt, caption, eager, tra
   }, [rich, travel, tilt]);
 
   return (
-    <figure ref={rootRef} className={`decay-card${cursorLabel ? " cursor-target" : ""}${className ? " " + className : ""}`} data-cursor-label={cursorLabel}>
+    <figure ref={rootRef} className={`decay-card${className ? " " + className : ""}`} data-cursor={cursorLabel ? "" : undefined} data-cursor-label={cursorLabel}>
       <img
         ref={mediaRef}
         className="decay-card__media"

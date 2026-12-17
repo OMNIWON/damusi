@@ -12,7 +12,7 @@ const FROM = { opacity: 0, y: 16 };
 const TO = [{ opacity: 1, y: 0 }];
 const ACCENT = ["#DDD6FE", "#C4B5FD", "#8B5CF6", "#C4B5FD"];
 
-export default function ProjectTitle({ title, stateLabel, state }: { title: string; stateLabel: string; state: string }) {
+export default function ProjectTitle({ title, stateLabel, state, travelName }: { title: string; stateLabel: string; state: string; travelName?: string }) {
   const { mounted, rich } = useMotionPrefs();
   const [Blur, setBlur] = useState<ComponentType<BlurProps> | null>(null);
   useEffect(() => {
@@ -24,7 +24,9 @@ export default function ProjectTitle({ title, stateLabel, state }: { title: stri
   const pending = !mounted || (rich && !Blur);
   return (
     <>
-      <h1 className="hero-title hero-l2" id="hero-title" data-pending={pending ? "" : undefined}>
+      {/* travelName: view-transition-name compartido con la tarjeta del inicio, para que el
+          título "viaje" en la transición de ruta (solo donde aplica, p. ej. Vox-e). */}
+      <h1 className={`hero-title hero-l2${travelName ? ` ${travelName}` : ""}`} id="hero-title" data-pending={pending ? "" : undefined}>
         {rich && Blur ? (
           <Blur text={title} trigger="load" animateBy="letters" delay={40} stepDuration={0.4} className="title-line" animationFrom={FROM} animationTo={TO} />
         ) : (

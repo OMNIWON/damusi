@@ -3,7 +3,8 @@
 .target-cursor {
   position: fixed;
   inset: 0;
-  z-index: 2147483647;
+  /* Encima del contenido y del menú (100), debajo de cualquier modal futuro (>= 2000). */
+  z-index: 1000;
   pointer-events: none;
 }
 

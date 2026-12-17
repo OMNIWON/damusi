@@ -117,9 +117,12 @@ export interface HomeContent {
   };
   about: {
     cmd: string;
-    title: string;
-    lead: string;
+    big: string; // titular gigante (ALONSO)
+    title: string; // nombre completo (h2 para lectores de pantalla)
+    micro: { k: string; v: string }[]; // líneas tipo terminal
     body: string[];
+    artAlt: string;
+    artNote: string; // aclaración visible: ilustración provisional, no es una foto
   };
   contact: {
     cmd: string;
@@ -130,7 +133,7 @@ export interface HomeContent {
   footer: FooterContent;
 }
 
-// ---------- Página de Vox-e (todo el contenido de la V5, encapsulado) ----------
+// ---------- Página de Vox-e (coherencia 2026: producto primero, ESP32 en el archivo) ----------
 export interface Content {
   lang: Lang;
   skip: string;
@@ -146,12 +149,9 @@ export interface Content {
     back: string; // volver al inicio
     ctaPrimary: string;
     ctaSecondary: string;
-    deviceTag: string;
-    deviceAlt: string;
-    pipeline: { name: string; where: string }[];
+    // Comanda vertical con el estado real del piloto (reemplaza la tarjeta del ESP32 en el hero).
+    ticket: { kicker: string; rows: { k: string; v: string }[]; note: string };
     transcript: { who: string; text: string; voxe?: boolean }[];
-    marqueeLabel: string;
-    components: string[];
   };
   problem: {
     eyebrow: string;
@@ -159,33 +159,25 @@ export interface Content {
     blocks: { h: string; p: ReactNode[] }[];
     calloutTitle: string;
     callout: string;
-    chart: {
-      title: string;
-      sub: string;
-      rows: { label: ReactNode; value: string; cls: string; kind?: "limit" | "host" }[];
-      note: string;
-    };
   };
-  how: {
+  now: {
     eyebrow: string;
     title: string;
     lead: string;
-    steps: { title: string; where: string; body: ReactNode; visual: "wave" | "wifi" | "text" | "intent" | "speaker" | "handoff"; sample?: [string, string] }[];
-  };
-  arch: {
-    eyebrow: string;
-    title: string;
-    lead: string;
-    photoAlt: string;
-    photoCaption: string;
-    tiers: { kicker: string; title: string; items: string[]; kind?: "brain" | "cloud" }[];
-    links: [string, string];
-    table: {
-      caption: string;
-      head: [string, string, string, string];
-      rows: { cap: string; where: string; fit: Fit; fitLabel: string; evidence: ReactNode }[];
-    };
-    paths: { kicker: string; title: string; body: ReactNode; recommended?: boolean }[];
+    flowTitle: string;
+    flow: { step: string; detail: string; where: string }[];
+    anatomyTitle: string;
+    anatomyLead: string;
+    anatomy: { nodes: { id: string; label: string; caption: string }[]; note: string };
+    slmTitle: string;
+    slm: string[]; // explicación Feynman de los SLM locales
+    statusTitle: string;
+    status: { k: string; v: string }[];
+    shadowTitle: string;
+    shadow: string[]; // qué es el piloto sombra
+    doorsTitle: string;
+    doors: { k: string; v: string }[]; // puertas antes de cualquier piloto real
+    archiveNote: string; // a dónde fue la investigación ESP32
   };
   demo: {
     eyebrow: string;
@@ -233,10 +225,29 @@ export interface Content {
     lead: string;
     items: { q: string; a: ReactNode }[];
   };
-  sources: {
+  // Archivo de investigación ESP32: histórico, colapsado al final de la página, con sus fuentes.
+  archive: {
+    eyebrow: string;
     title: string;
-    note: string;
-    items: { href: string; label: string }[];
+    lead: string;
+    detailLabel: string;
+    summary: ReactNode[];
+    pipelineTitle: string;
+    pipeline: { name: string; where: string }[];
+    chart: {
+      title: string;
+      sub: string;
+      rows: { label: ReactNode; value: string; cls: string; kind?: "limit" | "host" }[];
+      note: string;
+    };
+    table: {
+      caption: string;
+      head: [string, string, string, string];
+      rows: { cap: string; where: string; fit: Fit; fitLabel: string; evidence: ReactNode }[];
+    };
+    pathsTitle: string;
+    paths: { kicker: string; title: string; body: ReactNode; recommended?: boolean }[];
+    sources: { title: string; note: string; items: { href: string; label: string }[] };
   };
   footer: FooterContent;
 }

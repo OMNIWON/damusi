@@ -6,7 +6,14 @@
 // Qué hace: un marco con 4 esquinas que sigue al ratón y, al pasar sobre un elemento con la clase
 // .cursor-target, se "engancha" a su borde y muestra su data-cursor-label. NO deja estela.
 // Solo dibuja cuando hay movimiento (se duerme solo), con transform y opacity.
-// Lo monta ProjectCursor.tsx: solo en páginas de proyecto, solo escritorio con ratón, nunca con "reducir movimiento".
+// V7: lo monta GlobalCursor.tsx UNA sola vez en el layout (App.tsx), para todas las páginas y secciones.
+// Arreglos V7 (causa del cursor "desfasado" bajo "$ restart call"):
+//  a) Antes solo se enganchaba a elementos con la clase .cursor-target (4 en Vox-e). Botones como
+//     "$ restart call", las frases del demo, EN/ES o el menú NO lo eran: el marco seguía girando suelto
+//     alrededor de la flecha y se veía corrido. Ahora el selector cubre todo lo interactivo (a, button, input…).
+//  b) Suelto, el marco iba detrás del ratón con un resorte blando (se quedaba ~7 px atrás). Ahora lo sigue firme.
+//  c) Se re-engancha si el contenido cambia bajo el ratón quieto (el demo agrega mensajes, aparece un botón).
+//  d) Ignora botones deshabilitados, elementos invisibles y lo marcado con data-cursor="off".
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import './TargetCursor.css';
@@ -36,13 +43,40 @@ type Spring = { x: number; v: number };
 const CORNER_ANGLES = [0, 90, 180, 270];
 const QUARTER = Math.PI / 2;
 
+// Resorte con sub-pasos adaptativos: con un resorte firme y un cuadro lento (dt grande) el método simple
+// se vuelve inestable y "explota". Se divide el paso para que h·√k quede chico (≤ 0.4).
 const spring = (state: Spring, goal: number, stiffness: number, damping: number, dt: number) => {
-  const steps = 2;
+  const steps = Math.min(40, Math.max(2, Math.ceil((dt * Math.sqrt(stiffness)) / 0.4)));
   const h = dt / steps;
   for (let i = 0; i < steps; i++) {
     state.v += (stiffness * (goal - state.x) - damping * state.v) * h;
     state.x += state.v * h;
   }
+};
+
+// Un objetivo válido: visible, con tamaño, no deshabilitado y no excluido a mano.
+const isUsable = (el: Element) => {
+  if (el.closest('[data-cursor="off"]')) return false;
+  if ((el as HTMLButtonElement).disabled) return false;
+  const r = el.getBoundingClientRect();
+  return r.width > 0 && r.height > 0;
+};
+
+// Rectángulo real del objetivo. Un enlace que ocupa 2 líneas tiene 2 rectángulos: se usa el de la línea
+// bajo el ratón (o el más cercano), no la caja gigante que une ambas.
+const rectOf = (el: Element, px: number, py: number): DOMRect => {
+  const rects = el.getClientRects();
+  if (rects.length <= 1) return el.getBoundingClientRect();
+  let best = rects[0];
+  let bestD = Infinity;
+  for (const r of Array.from(rects)) {
+    if (r.width === 0 || r.height === 0) continue;
+    const dx = Math.max(r.left - px, 0, px - r.right);
+    const dy = Math.max(r.top - py, 0, py - r.bottom);
+    const d = dx * dx + dy * dy;
+    if (d < bestD) { bestD = d; best = r; }
+  }
+  return best;
 };
 
 const resolveElement = (value: TargetCursorProps['container']): HTMLElement | null =>
@@ -150,7 +184,8 @@ const TargetCursor = ({
     const findTarget = (x: number, y: number, element?: Element | null): Element | null => {
       const s = settingsRef.current;
       const node = element || document.elementFromPoint(x, y);
-      const found = node?.closest(s.targetSelector) || null;
+      const hit = node?.closest(s.targetSelector) || null;
+      const found = hit && isUsable(hit) ? hit : null;
       const scope = scopeOf();
       if (found && scope && !scope.contains(found)) return null;
       return found;
@@ -176,7 +211,7 @@ const TargetCursor = ({
       last = now;
 
       if (target && !target.isConnected) lockOn(null);
-      const rect = target ? target.getBoundingClientRect() : null;
+      const rect = target ? rectOf(target, pointer.x, pointer.y) : null;
       const locked = !!rect && pointer.inside;
       const snapW = 4.6 / s.hoverDuration;
       const snapK = snapW * snapW;
@@ -195,8 +230,9 @@ const TargetCursor = ({
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
         const lean = s.parallaxOn ? 0.08 : 0;
-        goalX = cx + (pointer.x - cx) * lean;
-        goalY = cy + (pointer.y - cy) * lean;
+        // Parallax limitado a 3 px: en objetivos anchos (inputs, preguntas del FAQ) el marco ya no se corre.
+        goalX = cx + Math.max(-3, Math.min(3, (pointer.x - cx) * lean));
+        goalY = cy + Math.max(-3, Math.min(3, (pointer.y - cy) * lean));
         const odd = Math.abs(quarter) % 2 === 1;
         const w = rect.width / 2 + s.padding;
         const h = rect.height / 2 + s.padding;
@@ -214,8 +250,9 @@ const TargetCursor = ({
         pointer.seen = pointer.inside;
       }
 
-      const follow = locked ? snapK : 2200;
-      const followC = locked ? snapC : 2 * Math.sqrt(2200);
+      // Suelto: resorte firme (antes 2200, se quedaba atrás del ratón y se veía "desfasado").
+      const follow = locked ? snapK : 14000;
+      const followC = locked ? snapC : 2 * Math.sqrt(14000);
       spring(centerX, goalX, follow, followC, dt);
       spring(centerY, goalY, follow, followC, dt);
       spring(halfW, goalW, snapK, snapC, dt);
@@ -356,6 +393,32 @@ const TargetCursor = ({
       wake();
     };
 
+    // Si el contenido cambia bajo el ratón quieto (mensajes del demo, botones nuevos), se vuelve a buscar
+    // el objetivo una vez por cuadro como máximo.
+    let mutationRaf = 0;
+    const mutations = new MutationObserver(() => {
+      if (mutationRaf || !pointer.inside) return;
+      mutationRaf = requestAnimationFrame(() => {
+        mutationRaf = 0;
+        lockOn(findTarget(pointer.x, pointer.y));
+        wake();
+      });
+    });
+    mutations.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'class'] });
+
+    // Teclado: si el foco visible cae en un objetivo y el ratón está en la ventana, el marco lo acompaña.
+    // (El contorno :focus-visible del sitio sigue ahí; el marco no lo sustituye.)
+    const onFocusIn = (event: FocusEvent) => {
+      const el = event.target as Element | null;
+      if (!el || !pointer.inside || !el.matches(':focus-visible')) return;
+      const t = el.closest(settingsRef.current.targetSelector);
+      if (t && isUsable(t)) {
+        lockOn(t);
+        wake();
+      }
+    };
+    document.addEventListener('focusin', onFocusIn);
+
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
     window.addEventListener('pointerup', onPointerUp, { passive: true });
@@ -365,6 +428,9 @@ const TargetCursor = ({
 
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(mutationRaf);
+      mutations.disconnect();
+      document.removeEventListener('focusin', onFocusIn);
       wakeRef.current = null;
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);

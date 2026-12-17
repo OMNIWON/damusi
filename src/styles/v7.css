@@ -1,0 +1,263 @@
+/* Damusi V7 — cursor global, "Sobre mí" holográfico, 3D barato y Vox-e "hoy".
+   Reglas: transform/opacity/translate/rotate solamente, ease-out, nada que mueva el layout.
+   Paleta: negro, blanco hueso, morado/violeta/lila y DORADO solo como detalle (puntas del holograma,
+   capa trasera del titular, borde al pasar el ratón por un proyecto). */
+:root { --gold: #D4A84B; --bone: #F5F1E8; }
+
+/* ---------- Sobre mí holográfico ---------- */
+.holo-about { overflow: hidden; }
+.holo-title { margin: 8px 0 clamp(28px, 4vw, 52px); line-height: .86; }
+.holo-word { display: grid; font-size: clamp(60px, 10.6vw, 160px); font-weight: 700; letter-spacing: -0.06em; }
+.holo-layer { grid-area: 1 / 1; transition: translate 240ms var(--ease-out); }
+.holo-l1 { position: relative; color: var(--bone); }
+.holo-l2 { color: transparent; -webkit-text-stroke: 1px rgba(139, 92, 246, .75); translate: calc(var(--hx, 0) * 6px + 5px) calc(var(--hy, 0) * 4px + 5px); }
+.holo-l3 { color: transparent; -webkit-text-stroke: 1px rgba(212, 168, 75, .5); translate: calc(var(--hx, 0) * 12px + 10px) calc(var(--hy, 0) * 8px + 10px); }
+.holo-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.holo-micro { display: grid; gap: 8px; margin: 0; padding: 18px 20px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--black); font-size: 14px; }
+.holo-micro div { display: flex; flex-wrap: wrap; gap: 0 10px; }
+.holo-micro dt { color: var(--lilac); }
+.holo-micro dd { margin: 0; color: var(--white); }
+.holo-body { margin-top: 28px; }
+.holo-body p { color: var(--ink-2); max-width: 58ch; font-size: clamp(15px, 1.3vw, 17px); }
+.holo-body p + p { margin-top: 14px; }
+.holo-art {
+  position: relative; margin: 0; aspect-ratio: 600 / 720; max-height: 620px; width: 100%; justify-self: center;
+  border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden;
+  background: radial-gradient(60% 50% at 50% 42%, rgba(124, 58, 237, .22), rgba(46, 16, 101, .08) 60%, transparent 80%), var(--black);
+}
+.holo-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 600ms var(--ease-out); }
+.holo-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.holo-art.is-live .holo-fallback { opacity: 0; }
+.holo-scan { position: absolute; inset: 0; pointer-events: none; opacity: .35;
+  background: repeating-linear-gradient(180deg, rgba(5, 5, 5, .55) 0 1px, transparent 1px 4px); }
+.holo-art figcaption { position: absolute; left: 12px; bottom: 12px; z-index: 2; padding: 4px 8px; border-radius: 4px; background: rgba(5, 5, 5, .8); font-size: 12px; color: var(--ink-2); }
+/* Scroll cinematográfico (solo escritorio): al entrar la sección, las capas del titular se separan. */
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .holo-l2, .holo-l3 { animation: holo-sep linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+}
+@keyframes holo-sep { from { transform: translate3d(-8px, -8px, 0); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 960px) {
+  .holo-grid { grid-template-columns: 1fr; }
+  .holo-art { max-width: 460px; justify-self: start; }
+  .holo-word { font-size: clamp(60px, 19vw, 150px); }
+}
+
+/* ---------- Proyectos: inclinación 3D suave (perspectiva del contenedor + CSS `rotate`) ---------- */
+.projects-grid { perspective: 1400px; }
+.projects-grid > li.project.project {
+  transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out), rotate 220ms var(--ease-out),
+    border-color 200ms ease, box-shadow 220ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .projects-grid > li.project.project:hover { border-color: rgba(212, 168, 75, .5); box-shadow: 0 28px 60px -34px rgba(124, 58, 237, .6); }
+}
+
+/* ---------- Demo de Vox-e: capas con profundidad ---------- */
+.demo-call { position: relative; z-index: 1; box-shadow: 0 40px 80px -48px rgba(124, 58, 237, .45); }
+.demo-side .panel { transition: translate 300ms var(--ease-out); box-shadow: 0 30px 60px -40px rgba(0, 0, 0, .9); }
+
+/* ---------- Vox-e hoy ---------- */
+.now-h { font-size: clamp(17px, 1.5vw, 20px); margin-bottom: 16px; }
+.now-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: clamp(40px, 5vw, 64px); }
+.now-step { position: relative; padding: 18px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--black-2); }
+.now-n { font-size: 12.5px; color: var(--lilac); }
+.now-step-name { margin-top: 8px; font-weight: 600; color: var(--white); }
+.now-step-detail { margin-top: 6px; font-size: 13.5px; color: var(--ink-2); }
+.now-cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.now-p { color: var(--ink-2); max-width: 60ch; }
+.now-p + .now-p { margin-top: 12px; }
+.now-status { padding: 22px; border: 1px solid rgba(196, 181, 253, .35); border-radius: 8px; background: var(--black-2); }
+.now-status dl { display: grid; gap: 8px; margin: 0; font-size: 14px; }
+.now-status dl div { display: flex; flex-wrap: wrap; gap: 0 10px; }
+.now-status dt { color: var(--muted); }
+.now-status dd { margin: 0; color: var(--white); }
+.now-hw { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line-2); font-size: 13.5px; color: var(--ink-2); }
+@media (max-width: 1100px) { .now-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 960px) { .now-cols { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .now-flow { grid-template-columns: 1fr; } }
+
+/* Menú: los enlaces nunca se parten en 2-3 líneas; entre 1041 y 1280 px se compactan. */
+.nav-links a:not(.btn) { white-space: nowrap; }
+@media (min-width: 1041px) and (max-width: 1280px) { .nav-links a:not(.btn) { padding-inline: 6px; font-size: 12.5px; } }
+
+/* ==========================================================================================
+   Damusi V8 — coherencia 2026: producto Vox-e primero, ESP32 en archivo.
+   Mismo contrato V7: transform/opacity/translate/rotate, ease-out, nada que mueva el layout.
+   Patrones Scrolltide traducidos ligero: View Transitions (ruta), comanda ARÊTE (hero),
+   anatomía "Fábrica" (nodos), HUD AeroForce (estado), flotantes Gummy Grove (demo),
+   capas Ripple (fondo del hero), abanico Oeuvre (proyectos).
+   ========================================================================================== */
+
+/* ---------- Transición de ruta (View Transitions API; mejora progresiva, sin JS) ----------
+   El título de Vox-e "viaja" de la tarjeta del inicio al h1 de la página: mismo nombre de
+   view-transition-name en ambos. Fallback: navegación normal, sin animación. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+@keyframes vt-in { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: none; } }
+@keyframes vt-out { to { opacity: 0; transform: translate3d(0, -6px, 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: vt-out 180ms var(--ease-out) both; }
+  ::view-transition-new(root) { animation: vt-in 320ms var(--ease-out) both; }
+}
+.vt-voxe { view-transition-name: voxe-title; }
+:root { view-transition-name: none; }
+
+/* ---------- Hero Vox-e: capas de profundidad (Ripple, sobrio) ---------- */
+.voxe-hero { position: relative; overflow: hidden; }
+.hero-depth { position: absolute; inset: 0; pointer-events: none; color: var(--gold); }
+.depth-grid, .depth-wave {
+  position: absolute; inset: 0;
+  transform: translate3d(0, var(--depth-y, 0), 0);
+  will-change: transform;
+}
+.depth-grid {
+  background-image:
+    linear-gradient(rgba(196, 181, 253, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196, 181, 253, .05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.8), transparent 72%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.8), transparent 72%);
+}
+.depth-wave { inset: auto 0 6%; height: 160px; width: 100%; }
+/* Una sola "escena" por viewport: en el hero las capas son estáticas salvo el parallax de scroll. */
+
+/* ---------- Comanda del piloto (ARÊTE): estado honesto con textura papel/terminal ---------- */
+.hero-ticket-col { display: grid; gap: 0; }
+.pilot-ticket {
+  margin: 0; position: relative; padding: 20px 22px 16px;
+  border: 1px solid var(--line-2); border-radius: var(--r-l);
+  background:
+    repeating-linear-gradient(180deg, rgba(245, 241, 232, .022) 0 1px, transparent 1px 4px),
+    rgba(10, 10, 12, .86);
+  box-shadow: 0 30px 70px -40px rgba(124, 58, 237, .5);
+}
+.pilot-ticket::before {
+  content: ""; position: absolute; left: 22px; right: 22px; top: 44px; height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.ticket-kicker {
+  font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); padding-bottom: 12px;
+}
+.ticket-rows { display: grid; gap: 0; margin: 6px 0 0; }
+.ticket-row {
+  display: flex; justify-content: space-between; gap: 14px; align-items: baseline;
+  padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px;
+}
+.ticket-row dt { color: var(--muted); }
+.ticket-row dd { margin: 0; color: var(--white); text-align: right; font-family: var(--font-mono); font-size: 12.5px; }
+.ticket-note { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-2); }
+.hero-ticket-col .transcript { border: 1px solid var(--line-2); border-top: 0; border-radius: 0 0 var(--r-l) var(--r-l); background: rgba(10,10,12,.86); }
+
+/* ---------- Anatomía de Vox-e (Fábrica): nodos clicables + explicación simple ---------- */
+.anatomy { margin-top: 18px; padding: 20px; }
+.anatomy-spine { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0 0 18px; list-style: none; }
+.anatomy-spine::before { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: linear-gradient(90deg, var(--accent), rgba(212,168,75,.55)); opacity: .5; }
+.anatomy-item { position: relative; }
+.anatomy-node {
+  appearance: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 11px; border: 1px solid var(--line-2); border-radius: 999px;
+  background: var(--black); color: var(--ink-2); font: inherit; font-size: 13px;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease, transform 180ms var(--ease-out);
+}
+.anatomy-node:hover { transform: translate3d(0, -1px, 0); border-color: rgba(var(--accent-rgb), .55); color: var(--white); }
+.anatomy-node.is-active { border-color: var(--accent); background: rgba(var(--accent-rgb), .14); color: var(--white); }
+.anatomy-node.is-active .anatomy-n { color: var(--gold); }
+.anatomy-n { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.anatomy-caption {
+  padding: 14px 16px; border-left: 2px solid var(--accent); border-radius: 6px;
+  background: rgba(var(--accent-rgb), .07); min-height: 76px;
+}
+.anatomy-caption-label { font-weight: 600; color: var(--white); font-size: 14px; }
+.anatomy-caption-text { margin-top: 5px; font-size: 14.5px; color: var(--ink-2); max-width: 64ch; }
+.anatomy-note { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); }
+
+/* ---------- Estado real (HUD sobrio, AeroForce) + puertas ---------- */
+.now-where {
+  display: inline-block; margin-top: 12px; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid rgba(212, 168, 75, .4); color: var(--gold);
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em;
+}
+.now-h4 { margin: 22px 0 10px; font-size: 15px; color: var(--white); }
+.now-p-small { font-size: 14px; }
+.now-shadow { margin-top: 20px; padding: 16px 18px; border: 1px dashed var(--line-2); border-radius: 8px; }
+.hud { position: relative; padding: 14px 0 6px; margin: 0; border-top: 1px solid rgba(212, 168, 75, .45); }
+.hud::before, .hud::after {
+  content: ""; position: absolute; top: -1px; width: 10px; height: 1px; background: var(--gold);
+}
+.hud::before { left: -14px; } .hud::after { right: -14px; }
+.hud .hud-row { padding: 5px 0; border-bottom: 1px solid var(--line); }
+.doors { display: grid; gap: 0; margin: 0; }
+.door-row { display: grid; grid-template-columns: minmax(96px, auto) 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
+.door-row:last-child { border-bottom: 0; }
+.door-row dt { font-family: var(--font-mono); font-size: 12px; color: var(--gold); }
+.door-row dd { margin: 0; color: var(--ink-2); }
+
+/* ---------- Problema: una sola columna de texto (la gráfica se fue al archivo) ---------- */
+.problem-grid-single { grid-template-columns: 1fr; max-width: 74ch; }
+
+/* ---------- Archivo ESP32 (colapsado) ---------- */
+.archive { padding: 0; }
+.archive > summary {
+  cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 20px 24px; font-weight: 600; color: var(--white);
+}
+.archive > summary::-webkit-details-marker { display: none; }
+.archive > summary .plus { font-family: var(--font-mono); color: var(--gold); transition: transform 220ms var(--ease-out); }
+.archive[open] > summary .plus { transform: rotate(45deg); }
+.archive > summary:hover .archive-label { color: var(--accent); }
+.archive-label { transition: color 180ms ease; }
+.archive-body { padding: 4px 24px 28px; border-top: 1px solid var(--line); }
+.archive-p { color: var(--ink-2); max-width: 74ch; }
+.archive-p + .archive-p { margin-top: 10px; }
+.archive-h { margin: 28px 0 14px; font-size: clamp(16px, 1.4vw, 19px); color: var(--white); }
+.archive-pipeline { margin: 0; padding: 10px 12px 6px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--black-2); max-width: 560px; }
+.archive-tablewrap { overflow-x: auto; border: 1px solid var(--line-2); border-radius: 8px; background: var(--black-2); }
+.archive-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.arch-path { padding: 18px 20px; }
+.arch-path.is-recommended { border-color: rgba(212, 168, 75, .45); }
+.arch-path.is-recommended .path-kicker { color: var(--gold); }
+.arch-path h4 { margin: 2px 0 8px; font-size: 15px; color: var(--white); }
+.arch-path p:not(.path-kicker) { font-size: 14px; color: var(--ink-2); }
+.archive-sources .sources-list { font-size: 14px; }
+@media (max-width: 760px) { .archive-paths { grid-template-columns: 1fr; } }
+
+/* ---------- Flotantes del demo (Gummy Grove, sobrio) ----------
+   Solo escritorio con ratón y sin movimiento reducido; pausados fuera de viewport;
+   pointer-events none; solo transform. */
+.demo-floats { position: absolute; inset: 0; pointer-events: none; z-index: 0; color: var(--gold); }
+.floaty { position: absolute; width: 44px; height: auto; opacity: 0; transition: opacity 400ms ease; }
+.f-taco { left: -6px; top: 8%; color: rgba(212, 168, 75, .8); }
+.f-horchata { right: -4px; top: 2%; width: 34px; color: rgba(196, 181, 253, .75); }
+.f-ticket { left: 2%; bottom: -4%; width: 38px; color: rgba(245, 241, 232, .55); }
+.f-phone { right: 3%; bottom: -2%; color: rgba(196, 181, 253, .6); }
+@keyframes floaty { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -9px, 0); } }
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .demo-floats.is-float-live .floaty { opacity: 1; animation: floaty 5.2s ease-in-out infinite; }
+  .f-horchata { animation-duration: 6.1s; }
+  .f-ticket { animation-duration: 7s; animation-delay: .8s; }
+  .f-phone { animation-duration: 6.6s; animation-delay: .4s; }
+}
+
+/* ---------- Proyectos (Oeuvre): abanico sutil en escritorio, recto al pasar el ratón ----------
+   Solo rotate/translate del propio card; en móvil y reduced-motion, lista normal. */
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .projects-grid > li.project:nth-child(odd) { rotate: -.35deg; }
+  .projects-grid > li.project:nth-child(even) { rotate: .35deg; }
+  .projects-grid > li.project:hover { rotate: 0deg; }
+}
+
+/* ---------- Móvil: capas y flotantes fuera; ticket/anatomía fluyen en columna ---------- */
+@media (max-width: 960px) {
+  .hero-depth, .demo-floats { display: none; }
+  .hero-ticket-col { margin-top: 34px; }
+  .anatomy-spine::before { display: none; }
+  .anatomy-spine { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-depth, .demo-floats { display: none; }
+  .anatomy-node, .pilot-ticket, .floaty { transition: none; animation: none !important; }
+}

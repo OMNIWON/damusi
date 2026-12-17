@@ -17,7 +17,7 @@ let nextId = 1;
 const MAX_INPUT = 160;
 
 export default function Demo({ demo, lang }: { demo: Content["demo"]; lang: Lang }) {
-  const { reduced } = useMotionPrefs();
+  const { reduced, rich } = useMotionPrefs();
   const T = L10N[lang].t;
   const helpers = useMemo(() => makeHelpers(lang), [lang]);
 
@@ -34,6 +34,42 @@ export default function Demo({ demo, lang }: { demo: Content["demo"]; lang: Lang
   const traceRef = useRef<HTMLOListElement>(null);
   const timers = useRef<number[]>([]);
   const demoRef = useRef<HTMLDivElement>(null);
+  const floatsRef = useRef<HTMLDivElement>(null);
+
+  // Objetos flotantes (Gummy Grove, versión sobria): flotan SOLO mientras el demo se ve
+  // (IntersectionObserver enciende/apaga), solo transform, y por CSS no existen en táctil,
+  // en móvil ni con movimiento reducido. No interceptan clics (pointer-events: none).
+  useEffect(() => {
+    const el = floatsRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => el.classList.toggle("is-float-live", e.isIntersecting), { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Profundidad (V7, solo escritorio): los paneles de la derecha (menú cerrado y ticket, que NO son clicables)
+  // se desplazan hasta 4 px con el ratón, como capas detrás de la llamada. La llamada (donde se hace clic)
+  // no se mueve. Usa la propiedad CSS `translate`, sin cambiar el layout.
+  useEffect(() => {
+    const root = demoRef.current;
+    if (!rich || !root) return;
+    const panels = Array.from(root.querySelectorAll<HTMLElement>(".demo-side .panel"));
+    let raf = 0;
+    const onMove = (e: PointerEvent) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const b = root.getBoundingClientRect();
+        const nx = ((e.clientX - b.left) / b.width) * 2 - 1;
+        const ny = ((e.clientY - b.top) / b.height) * 2 - 1;
+        panels.forEach((p, i) => p.style.setProperty("translate", `${(nx * (3 + i)).toFixed(2)}px ${(ny * (2 + i)).toFixed(2)}px`));
+      });
+    };
+    const onLeave = () => panels.forEach(p => p.style.removeProperty("translate"));
+    root.addEventListener("pointermove", onMove, { passive: true });
+    root.addEventListener("pointerleave", onLeave);
+    return () => { root.removeEventListener("pointermove", onMove); root.removeEventListener("pointerleave", onLeave); cancelAnimationFrame(raf); onLeave(); };
+  }, [rich]);
 
   const later = (fn: () => void, ms: number) => { timers.current.push(window.setTimeout(fn, ms)); };
   const clearTimers = () => { timers.current.forEach(t => window.clearTimeout(t)); timers.current = []; };
@@ -106,6 +142,13 @@ export default function Demo({ demo, lang }: { demo: Content["demo"]; lang: Lang
         <DecayCard className="photo-frame reveal" src="/assets/img/demo-order-counter.webp" width={1200} height={900} alt={demo.photoAlt} caption={demo.photoCaption} />
       </div>
 
+      {/* Gummy Grove (solo escritorio con movimiento): taco, horchata, comanda y teléfono flotando. */}
+      <div className="demo-floats" ref={floatsRef} aria-hidden="true">
+        <svg className="floaty f-taco" viewBox="0 0 48 32"><path d="M4 26 A 20 20 0 0 1 44 26 Z" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M10 26 A 14 14 0 0 1 38 26" fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.55" /><circle cx="18" cy="20" r="1.4" fill="currentColor" /><circle cx="27" cy="17" r="1.4" fill="currentColor" /><circle cx="33" cy="21" r="1.4" fill="currentColor" /></svg>
+        <svg className="floaty f-horchata" viewBox="0 0 32 48"><path d="M8 6 H 24 L 21 44 H 11 Z" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M14 4 L 26 14" stroke="currentColor" strokeWidth="2" /><path d="M10 22 H 22" stroke="currentColor" strokeWidth="1.2" opacity="0.55" /></svg>
+        <svg className="floaty f-ticket" viewBox="0 0 36 48"><path d="M6 4 H 30 V 44 H 6 Z" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M11 13 H 25 M11 20 H 25 M11 27 H 20" stroke="currentColor" strokeWidth="1.4" /><path d="M9 34 H 27" stroke="currentColor" strokeWidth="1" opacity="0.5" strokeDasharray="2 2" /></svg>
+        <svg className="floaty f-phone" viewBox="0 0 32 48"><rect x="6" y="3" width="20" height="42" rx="4" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M13 39 H 19" stroke="currentColor" strokeWidth="1.6" /><circle cx="16" cy="12" r="2" fill="currentColor" opacity="0.7" /></svg>
+      </div>
       <div className="demo reveal" ref={demoRef}>
         <div className="demo-call card">
           <div className="demo-call-head">

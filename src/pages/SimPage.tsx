@@ -1,7 +1,7 @@
 // Página del PROYECTO "Simulador de drones · POO26B" (/simulador/ y /es/simulador/).
 // Solo explicación, capturas reales y un GIF corto: el código del proyecto no se sube a la web.
 // Entrada al proyecto: el encabezado aparece por capas (fade + subida suave, 400-600 ms; en móvil solo fade 350 ms).
-// TargetCursor: solo aquí y en Vox-e, solo escritorio con ratón.
+// El cursor (TargetCursor) es global: lo monta App.tsx en todas las páginas.
 import type { SimContent } from "@/content/types";
 import Shell from "@/App";
 import Section, { SectionHead } from "@/components/Section";
@@ -9,7 +9,6 @@ import Typed from "@/components/Typed";
 import ProjectTitle from "@/components/ProjectTitle";
 import StarBorder from "@/components/StarBorder";
 import DecayCard from "@/components/DecayCard";
-import ProjectCursor from "@/components/ProjectCursor";
 
 export default function SimPage({ c }: { c: SimContent }) {
   const h = c.hero;
@@ -19,7 +18,7 @@ export default function SimPage({ c }: { c: SimContent }) {
       <section className="hero voxe-hero sim-hero" id="top" data-accent="lilac" aria-labelledby="hero-title">
         <div className="wrap voxe-hero-grid">
           <div className="hero-copy">
-            <a className="back-link hero-l1 cursor-target" data-cursor-label={h.cursor.back} href={backHref}><span aria-hidden="true">&larr;</span> {h.back}</a>
+            <a className="back-link hero-l1" data-cursor-label={h.cursor.back} href={backHref}><span aria-hidden="true">&larr;</span> {h.back}</a>
             <p className="term-line hero-l1"><Typed text={`cd ${h.crumb}`} /></p>
             <ProjectTitle title={h.title} stateLabel={h.stateLabel} state={h.state} />
             <div className="hero-lede hero-l3b">{h.lede.map(t => <p key={t}>{t}</p>)}</div>
@@ -29,19 +28,19 @@ export default function SimPage({ c }: { c: SimContent }) {
               ))}
             </dl>
             <div className="hero-actions hero-l6">
-              <StarBorder as="a" href="#mesas" className="cursor-target" data-cursor-label={h.cursor.primary}>{h.ctaPrimary}</StarBorder>
-              <a className="btn btn-ghost cursor-target" data-cursor-label={h.cursor.secondary} href="#capturas">{h.ctaSecondary}</a>
+              <StarBorder as="a" href="#mesas" data-cursor-label={h.cursor.primary}>{h.ctaPrimary}</StarBorder>
+              <a className="btn btn-ghost" data-cursor-label={h.cursor.secondary} href="#capturas">{h.ctaSecondary}</a>
             </div>
           </div>
           {/* Primera imagen de la página: sin lazy loading. */}
           <DecayCard className="photo-frame sim-shot hero-l4" src={c.media.capture.src} width={c.media.capture.width} height={c.media.capture.height}
-            alt={c.media.capture.alt} caption={c.media.capture.caption} eager travel={6} tilt={0.8} cursorLabel={h.cursor.photo} />
+            alt={c.media.capture.alt} caption={c.media.capture.caption} eager travel={6} tilt={0.8} />
         </div>
       </section>
 
       <Section id="capturas" accent="lilac" alt wrapClassName="sim-media">
         <SectionHead id="capturas" eyebrow={c.media.cmd} cmd title={c.media.title} lead={c.media.lead} />
-        <figure className="sim-gif reveal cursor-target" data-cursor-label="gif">
+        <figure className="sim-gif reveal">
           {/* Con "reducir movimiento" se muestra una captura fija en lugar del GIF. */}
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcSet={c.media.gif.still} />
@@ -55,7 +54,7 @@ export default function SimPage({ c }: { c: SimContent }) {
         <SectionHead id="mesas" eyebrow={c.mesas.cmd} cmd title={c.mesas.title} lead={c.mesas.lead} />
         <ol className="mesas">
           {c.mesas.items.map(m => (
-            <li key={m.n} className={`mesa reveal reveal-quick cursor-target${m.image ? " has-image" : ""}`} data-cursor-label={`mesa ${m.n}`}>
+            <li key={m.n} className={`mesa reveal reveal-quick${m.image ? " has-image" : ""}`}>
               <div className="mesa-text">
                 <p className="mesa-n">mesa {m.n}</p>
                 <h3 className="mesa-name">{m.name}</h3>
@@ -74,7 +73,6 @@ export default function SimPage({ c }: { c: SimContent }) {
       <Section id="nota" accent="lilac" alt wrapClassName="sim-scope">
         <SectionHead id="nota" eyebrow={c.scope.cmd} title={c.scope.title} lead={c.scope.body} />
       </Section>
-      <ProjectCursor />
     </Shell>
   );
 }

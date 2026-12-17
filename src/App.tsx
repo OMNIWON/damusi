@@ -7,6 +7,7 @@ import { MotionProvider } from "@/hooks/useMotionPrefs";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import SiteEffects from "@/components/SiteEffects";
+import GlobalCursor from "@/components/GlobalCursor";
 
 export default function Shell({ skip, nav, footer, children }: { skip: string; nav: NavContent; footer: FooterContent; children: ReactNode }) {
   return (
@@ -16,6 +17,7 @@ export default function Shell({ skip, nav, footer, children }: { skip: string; n
       <Nav nav={nav} />
       <main id="main">{children}</main>
       <Footer footer={footer} />
+      <GlobalCursor />
     </MotionProvider>
   );
 }
